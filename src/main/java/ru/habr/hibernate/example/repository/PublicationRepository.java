@@ -11,6 +11,12 @@ public class PublicationRepository extends BaseRepository<Publication, Long> {
     public PublicationRepository(SessionFactory sessionFactory) {
         super(sessionFactory, Publication.class);
     }
+    /**
+     * Ищет публикацию по URL полного текста.
+     *
+     * @param url URL полного текста публикации
+     * @return найденная публикация или пустой {@link Optional}
+     */
     public Optional<Publication> findByFullTextUrl(String url) {
         return getSession().createQuery(
             "SELECT p FROM Publication p JOIN FETCH p.info WHERE p.info.fullTextUrl = :url",

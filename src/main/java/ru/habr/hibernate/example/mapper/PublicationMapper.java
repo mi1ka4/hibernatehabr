@@ -11,6 +11,7 @@ import ru.habr.hibernate.example.entity.Info;
 import ru.habr.hibernate.example.entity.Publication;
 import ru.habr.hibernate.example.entity.Comment;
 
+/** Создаёт сущности из результатов парсинга и обновляет данные существующих сущностей. */
 public class PublicationMapper {
 
     public Comment toCommentEntity(ParsedPublicationDto.ParsedCommentDto dto) {
@@ -46,6 +47,15 @@ public class PublicationMapper {
         return category;
     }
 
+    /**
+     * Собирает новую сущность публикации для последующего сохранения.
+     *
+     * @param dto данные публикации
+     * @param author подготовленная сущность автора
+     * @param categories подготовленные категории
+     * @param comments подготовленные комментарии, допускается {@code null}
+     * @return новая сущность публикации
+     */
     public Publication toPublicationEntity(ParsedPublicationDto dto, Author author, Set<Category> categories, List<Comment> comments) {
         Publication publication = new Publication();
         Info info = new Info();
@@ -82,6 +92,15 @@ public class PublicationMapper {
     }
 
 
+    /**
+     * Обновляет существующую публикацию данными очередного парсинга.
+     *
+     * @param publication сущность, которую нужно обновить
+     * @param dto актуальные данные публикации
+     * @param author актуальный автор публикации
+     * @param categories актуальный набор категорий
+     * @param comments актуальный список комментариев, при {@code null} список очищается
+     */
     public void updatePublicationEntity(Publication publication, ParsedPublicationDto dto, Author author, Set<Category> categories, List<Comment> comments) {
         publication.setTitle(dto.title());
         publication.setPublishedAt(dto.publishedAt());

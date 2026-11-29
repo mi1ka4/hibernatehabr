@@ -18,12 +18,19 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
+/** Настраивает Hibernate и запускает периодическую синхронизацию с Хабром. */
 public class App {
     private static final Logger log = LoggerFactory.getLogger(App.class);
     private SessionFactory sessionFactory;
     private ScheduledExecutorService scheduler;
     private H2ConsoleServer h2Console;
 
+    /**
+     * Планирует первый цикл синхронизации без начальной задержки. Следующие циклы начинаются
+     * через десять минут после завершения предыдущих.
+     * configure("hibernate-postgres.cfg.xml") - postgres
+     * configure() - временная бд
+     */
     public void run() {
         // h2Console = new H2ConsoleServer();
         // h2Console.start();

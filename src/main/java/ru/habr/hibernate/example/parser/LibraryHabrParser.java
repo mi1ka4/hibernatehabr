@@ -9,6 +9,7 @@ import com.example.lab3.habr.HabrFeedLoader;
 
 import ru.habr.hibernate.example.dto.ParsedPublicationDto;
 
+/** Загружает публикации Хабра через библиотеку parselink и преобразует их в DTO проекта. */
 public class LibraryHabrParser implements HabrParser {
     private static final Logger log = LoggerFactory.getLogger(LibraryHabrParser.class);
 
@@ -17,6 +18,13 @@ public class LibraryHabrParser implements HabrParser {
     private final int threads;
     private final HabrParserDtoAdapter adapter = new HabrParserDtoAdapter();
 
+    /**
+     * Задаёт параметры загрузки страниц ленты.
+     *
+     * @param fromPage номер первой страницы
+     * @param toPage номер последней страницы
+     * @param threads число потоков, передаваемое загрузчику
+     */
     public LibraryHabrParser(int fromPage, int toPage, int threads) {
         this.fromPage = fromPage;
         this.toPage = toPage;

@@ -8,6 +8,7 @@ import ru.habr.hibernate.example.parser.HabrParser;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/** Задача синхронизации публикаций, которую запускает планировщик приложения. */
 public class HabrSyncTask implements Runnable {
     private static final Logger log = LoggerFactory.getLogger(HabrSyncTask.class);
     
@@ -19,6 +20,10 @@ public class HabrSyncTask implements Runnable {
         this.syncService = syncService;
     }
 
+    /**
+     * Запрашивает публикации у парсера и передаёт непустой результат сервису синхронизации.
+     * Ошибки цикла записывает в журнал.
+     */
     @Override
     public void run() {
         try {

@@ -13,10 +13,17 @@ import org.slf4j.LoggerFactory;
 
 import ru.habr.hibernate.example.dto.ParsedPublicationDto;
 
+/** Преобразует данные внешнего парсера в DTO и проверяет обязательные поля. */
 public class HabrParserDtoAdapter {
     private static final Logger log = LoggerFactory.getLogger(HabrParserDtoAdapter.class);
     private static final int MAX_TITLE = 255;
 
+    /**
+     * Преобразует публикации, пропуская записи без обязательных полей.
+     *
+     * @param source публикации внешнего парсера
+     * @return список успешно преобразованных публикаций
+     */
     public List<ParsedPublicationDto> toDtos(Collection<com.example.lab3.model.Publication> source) {
         List<ParsedPublicationDto> result = new ArrayList<>();
         for (com.example.lab3.model.Publication p : source) {
@@ -29,6 +36,12 @@ public class HabrParserDtoAdapter {
         return result;
     }
 
+    /**
+     * Преобразует одну публикацию и укорачивает заголовок до 255 символов при необходимости.
+     *
+     * @param p публикация внешнего парсера
+     * @return DTO публикации или {@code null}, если отсутствует URL, заголовок или ник автора
+     */
     public ParsedPublicationDto toDto(com.example.lab3.model.Publication p) {
         if (isBlank(p.getUrl())) {
             log.warn("Пропущена публикация без адреса: '{}'", p.getTitle());

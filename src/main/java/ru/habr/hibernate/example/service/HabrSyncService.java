@@ -22,6 +22,7 @@ import ru.habr.hibernate.example.repository.AuthorRepository;
 import ru.habr.hibernate.example.repository.CategoryRepository;
 import ru.habr.hibernate.example.repository.PublicationRepository;
 
+/** Сохраняет результаты парсинга и обновляет уже известные публикации Хабра. */
 public class HabrSyncService {
     private final SessionFactory sessionFactory;
     private final AuthorRepository authorRepository;
@@ -43,6 +44,11 @@ public class HabrSyncService {
     private static final Logger log = LoggerFactory.getLogger(HabrSyncService.class);
 
 
+    /**
+     * Последовательно обрабатывает публикации, выделяя отдельную транзакцию для каждой.
+     *
+     * @param dtos публикации, полученные от парсера
+     */
     public void saveOrUpdateArticles(List<ParsedPublicationDto> dtos){
         for (ParsedPublicationDto dto : dtos){
             saveOrUpdateSingleArticle(dto);
@@ -50,6 +56,12 @@ public class HabrSyncService {
     }
 
 
+    /**
+     * Ищет публикацию по URL полного текста и сохраняет новую или обновляет найденную.
+     * При ошибке обработки откатывает активную транзакцию и записывает ошибку в журнал.
+     *
+     * @param dto данные одной публикации
+     */
     private void saveOrUpdateSingleArticle(ParsedPublicationDto dto){
         Session session = sessionFactory.getCurrentSession();
         Transaction transaction = session.beginTransaction();
