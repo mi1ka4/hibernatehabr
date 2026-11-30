@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import com.example.lab3.habr.HabrFeedLoader;
 
 import ru.habr.hibernate.example.dto.ParsedPublicationDto;
+import ru.habr.hibernate.example.parser.adapter.HabrParserDtoAdapter;
 
 /** Загружает публикации Хабра через библиотеку parselink и преобразует их в DTO проекта. */
 public class LibraryHabrParser implements HabrParser {

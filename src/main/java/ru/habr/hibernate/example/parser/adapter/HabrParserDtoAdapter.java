@@ -1,4 +1,4 @@
-package ru.habr.hibernate.example.parser;
+package ru.habr.hibernate.example.parser.adapter;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
