@@ -17,7 +17,7 @@ public class ArticleMapperTest {
     private final String URL = "https://habr.com/ru/articles/100/";
 
     @Test
-    void createsPublicationWithBidirectionalLinks() {
+    void createsPublication() {
         var data = TestData.dto(URL, "Статья", 100, "4.20", "alice", "java");
         var author = mapper.toAuthorEntity(data.author());
         var category = mapper.toCategoryEntity(data.categories().getFirst());
@@ -42,7 +42,7 @@ public class ArticleMapperTest {
     }
 
     @Test
-    void updatesPublicationWithoutChangingId() {
+    void updatesPublication() {
         var oldData = TestData.dto(URL, "Старый заголовок", 100, "4.20", "alice", "java");
         var newData = TestData.dto(URL, "Новый заголовок", 250, "4.80", "alice", "java");
         var author = mapper.toAuthorEntity(oldData.author());
