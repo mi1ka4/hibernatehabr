@@ -1,0 +1,11 @@
+2026-11-30 12:01:52.756 INFO  [pool-1-thread-1] HabrSyncTask - Запуск синхронизации...
+2026-11-30 12:01:52.758 INFO  [pool-1-thread-1] LibraryHabrParser - Используется библиотека parselink: страницы 1–1
+2026-11-30 12:01:52.768 INFO  [pool-1-thread-1] ParserWorker - Старт парсинга: страницы 1–1, потоков: 1
+2026-11-30 12:01:52.770 INFO  [pool-2-thread-1] HtmlLoader - Загрузка страницы id = 1, https://habr.com/ru/all/page1
+2026-11-30 12:01:59.239 INFO  [Thread-1] App - Остановка приложения, закрытие соединений...
+2026-11-30 12:02:09.244 INFO  [pool-1-thread-1] ParserWorker - Парсинг завершён за 16476 мс
+2026-11-30 12:02:09.245 WARN  [pool-2-thread-1] HabrParser - Не удалось загрузить профиль https://habr.com/ru/users/al_bondar/: Загрузка прервана
+2026-11-30 12:02:09.246 INFO  [pool-1-thread-1] HabrParserDtoAdapter - Адаптер: получено 0 публикаций, пригодных для сохранения: 0
+2026-11-30 12:02:09.248 INFO  [pool-1-thread-1] HabrSyncTask - [2026-11-30T12:02:09.248798200] Новых данных не получено.
+2026-11-30 12:02:09.253 WARN  [pool-2-thread-1] HabrParser - Не удалось загрузить комментарии https://habr.com/ru/companies/tbank/articles/1111864/comments/: Загрузка прервана
+2026-11-30 12:02:09.258 INFO  [Thread-1] App - Ресурсы успешно освобождены.

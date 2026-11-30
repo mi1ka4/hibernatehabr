@@ -67,8 +67,8 @@ public class PublicationMapper {
         publication.setReadingTime(dto.readingTime());
         publication.setViewsCount(dto.viewsCount());
         publication.setPreviewText(dto.previewText());
-        publication.setAuthor(author);
-        publication.setCategories(categories);
+        author.addPublication(publication);
+        categories.forEach(publication::addCategory);
         if (comments != null) {
             for (Comment comment : comments) {
                 publication.addComment(comment);
