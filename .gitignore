@@ -1,3 +1,21 @@
+# Результаты сборки Maven, тестов и генерации документации
+/target/
+*.class
 
-# файл логов
-logs
+# Логи и локальные файлы H2
+/logs/
+*.log
+*.mv.db
+*.trace.db
+
+# Локальные настройки IDE
+/.vscode/
+/.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# Служебные файлы ОС
+.DS_Store
+Thumbs.db
