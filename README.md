@@ -97,6 +97,39 @@ GitHub Actions запускает Maven по `push`, `pull_request` или вр�
 
 Контрольный локальный запуск от 30 ноября 2026 года выполнен на JDK 25 через JUnit ConsoleLauncher с агентами Mockito и JaCoCo 0.8.13. Использованы скомпилированные классы из `target/classes` и `target/test-classes`. Все 13 тестов прошли, пропущенных и упавших тестов нет.
 
-
+![Отчёт покрытия JaCoCo](images_readme/report.jpg)
 
 JaCoCo измеряет покрытие классов приложения из `target/classes`. Библиотека `parselink` используется в тесте сохранённых страниц как внешняя зависимость. Её классы не входят в расчёт покрытия приложения.
+
+
+
+# Запуск проекта
+
+Для запуска нужны JDK 25, Maven 3.9+, Git, работающий PostgreSQL и доступ к Хабру.
+
+## 1. Скачать репозитории и собрать парсер
+
+Выполни команды из папки, в которой будут лежать оба репозитория. Сборка `parselink` установит зависимость `com.example.lab3:parselink:1.0.0` в локальный репозиторий Maven.
+
+```shell
+git clone https://github.com/mi1ka4/hibernatehabr.git
+git clone https://github.com/mi1ka4/parselink.git
+mvn -f parselink/pom.xml -DskipTests install
+cd hibernatehabr
+```
+
+## 2. Подготовить PostgreSQL
+
+Запусти PostgreSQL и создай базу `habrdb`. Если `psql` установлен, выполни команду и введи пароль локального пользователя `postgres`.
+
+Укажи параметры своего PostgreSQL в [hibernate-postgres.cfg.xml](src/main/resources/hibernate-postgres.cfg.xml). При запуске Hibernate создаст или обновит таблицы в этой базе.
+
+## 3. Запустить синхронизацию
+
+Из корня `hibernatehabr` выполни команду ниже. В IDE можно запустить метод `main()` класса `ru.habr.hibernate.example.Main`.
+
+```shell
+mvn compile org.codehaus.mojo:exec-maven-plugin:3.6.4:java "-Dexec.mainClass=ru.habr.hibernate.example.Main"
+```
+
+Приложение сразу запускает первый цикл. `LibraryHabrParser` загружает первую страницу ленты Хабра в одном потоке, а сервис синхронизации сохраняет новые публикации и обновляет существующие в PostgreSQL. Следующий цикл начинается через 10 минут после завершения предыдущего. Для остановки нажми `Ctrl+C`.

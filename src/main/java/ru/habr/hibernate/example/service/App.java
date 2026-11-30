@@ -32,10 +32,10 @@ public class App {
      * configure() - временная бд
      */
     public void run() {
-        h2Console = new H2ConsoleServer();
-        h2Console.start();
+        // h2Console = new H2ConsoleServer();
+        // h2Console.start();
         try {
-            sessionFactory = new Configuration().configure().buildSessionFactory();
+            sessionFactory = new Configuration().configure("hibernate-postgres.cfg.xml").buildSessionFactory();
         } catch (Exception e) {
             // TODO: ловить ошибку соединения
         }
@@ -47,12 +47,12 @@ public class App {
         PublicationMapper mapper = new PublicationMapper();
         HabrSyncService syncService = new HabrSyncService(sessionFactory, authorRepository, categoryRepository, publicationRepository, mapper);
 
-        HabrParser parser = new MockHabrParser();
-        // HabrParser parser = new LibraryHabrParser(1,1,1);
+        // HabrParser parser = new MockHabrParser();
+        HabrParser parser = new LibraryHabrParser(1,1,1);
 
         scheduler = Executors.newSingleThreadScheduledExecutor();
         HabrSyncTask syncTask = new HabrSyncTask(parser, syncService);
-        scheduler.scheduleWithFixedDelay(syncTask, 0, 10, TimeUnit.SECONDS);
+        scheduler.scheduleWithFixedDelay(syncTask, 0, 10, TimeUnit.MINUTES);
 
         registerShutdownHook();
     }
