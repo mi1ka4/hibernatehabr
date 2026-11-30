@@ -9,3 +9,23 @@
 2026-11-30 12:02:09.248 INFO  [pool-1-thread-1] HabrSyncTask - [2026-11-30T12:02:09.248798200] Новых данных не получено.
 2026-11-30 12:02:09.253 WARN  [pool-2-thread-1] HabrParser - Не удалось загрузить комментарии https://habr.com/ru/companies/tbank/articles/1111864/comments/: Загрузка прервана
 2026-11-30 12:02:09.258 INFO  [Thread-1] App - Ресурсы успешно освобождены.
+2026-11-30 14:21:26.256 INFO  [pool-1-thread-1] HabrSyncTask - Запуск синхронизации...
+2026-11-30 14:21:26.259 INFO  [pool-1-thread-1] LibraryHabrParser - Используется библиотека parselink: страницы 1–1
+2026-11-30 14:21:26.265 INFO  [pool-1-thread-1] ParserWorker - Старт парсинга: страницы 1–1, потоков: 1
+2026-11-30 14:21:26.268 INFO  [pool-2-thread-1] HtmlLoader - Загрузка страницы id = 1, https://habr.com/ru/all/page1
+2026-11-30 14:23:27.847 INFO  [pool-2-thread-1] HabrParser - Со страницы разобрано 20 публикаций
+2026-11-30 14:23:27.851 INFO  [pool-2-thread-1] ParserWorker - Страница 1 обработана
+2026-11-30 14:23:27.854 INFO  [pool-1-thread-1] ParserWorker - Парсинг завершён за 121588 мс
+2026-11-30 14:23:27.866 INFO  [pool-1-thread-1] HabrParserDtoAdapter - Адаптер: получено 20 публикаций, пригодных для сохранения: 20
+2026-11-30 14:23:29.368 INFO  [pool-1-thread-1] HabrSyncTask - [2026-11-30T14:23:29.368562500] Синхронизировано статей: 20
+2026-11-30 14:33:29.370 INFO  [pool-1-thread-1] HabrSyncTask - Запуск синхронизации...
+2026-11-30 14:33:29.371 INFO  [pool-1-thread-1] LibraryHabrParser - Используется библиотека parselink: страницы 1–1
+2026-11-30 14:33:29.371 INFO  [pool-1-thread-1] ParserWorker - Старт парсинга: страницы 1–1, потоков: 1
+2026-11-30 14:33:29.373 INFO  [pool-3-thread-1] HtmlLoader - Загрузка страницы id = 1, https://habr.com/ru/all/page1
+2026-11-30 14:35:26.045 INFO  [pool-3-thread-1] HabrParser - Со страницы разобрано 20 публикаций
+2026-11-30 14:35:26.046 INFO  [pool-3-thread-1] ParserWorker - Страница 1 обработана
+2026-11-30 14:35:26.047 INFO  [pool-1-thread-1] ParserWorker - Парсинг завершён за 116675 мс
+2026-11-30 14:35:26.050 INFO  [pool-1-thread-1] HabrParserDtoAdapter - Адаптер: получено 20 публикаций, пригодных для сохранения: 20
+2026-11-30 14:35:26.412 INFO  [pool-1-thread-1] HabrSyncTask - [2026-11-30T14:35:26.412848500] Синхронизировано статей: 20
+2026-11-30 14:37:52.694 INFO  [Thread-1] App - Остановка приложения, закрытие соединений...
+2026-11-30 14:37:52.703 INFO  [Thread-1] App - Ресурсы успешно освобождены.

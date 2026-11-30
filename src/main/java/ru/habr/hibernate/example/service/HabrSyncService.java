@@ -50,9 +50,9 @@ public class HabrSyncService {
      * @param dtos публикации, полученные от парсера
      */
     public void saveOrUpdateArticles(List<ParsedPublicationDto> dtos){
-        for (ParsedPublicationDto dto : dtos){
+        for (ParsedPublicationDto dto : dtos)
             saveOrUpdateSingleArticle(dto);
-        }
+        
     }
 
 
@@ -81,9 +81,9 @@ public class HabrSyncService {
 
             transaction.commit();
         } catch (Exception e) {
-            if (transaction != null && transaction.isActive()) {
+            if (transaction != null && transaction.isActive()) 
                 transaction.rollback();
-            }
+            
             log.error("Ошибка при синхронизации статьи [{}]: {}", dto.fullTextUrl(), e.getMessage());
         }
     }

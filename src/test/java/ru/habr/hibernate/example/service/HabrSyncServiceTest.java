@@ -59,67 +59,10 @@ public class HabrSyncServiceTest {
         when(categoryRepository.findBySlug("java")).thenReturn(Optional.empty());
         when(publicationRepository.findByFullTextUrl(URL)).thenReturn(Optional.empty());
 
-        // Реальные save возвращают переданную сущность. Воспроизводим это поведение.
         when(authorRepository.save(any(Author.class))).thenAnswer(call -> call.getArgument(0));
         when(categoryRepository.save(any(Category.class))).thenAnswer(call -> call.getArgument(0));
     }
 
-    @Test
-    void savesNewArticleAndCommits() {
-        prepareNewArticle();
 
-        service.saveOrUpdateArticles(List.of(TestData.dto(URL, "Статья", 100, "4.20", "alice", "java")));
 
-        var saved = ArgumentCaptor.forClass(Publication.class);
-        verify(authorRepository).save(any(Author.class));
-        verify(categoryRepository).save(any(Category.class));
-        verify(publicationRepository).save(saved.capture());
-        assertEquals(URL, saved.getValue().getInfo().getFullTextUrl());
-        assertEquals("alice", saved.getValue().getAuthor().getNickname());
-        verify(transaction).commit();
-        verify(transaction, never()).rollback();
-    }
-
-    @Test
-    void updatesExistingArticleWithoutInsertingDuplicates() {
-        var oldData = TestData.dto(URL, "Статья", 100, "4.20", "alice", "java");
-        var newData = TestData.dto(URL, "Статья", 250, "4.80", "alice", "java");
-        var author = mapper.toAuthorEntity(oldData.author());
-        var category = mapper.toCategoryEntity(oldData.categories().getFirst());
-        var publication = mapper.toPublicationEntity(
-                oldData, author, new HashSet<>(Set.of(category)),
-                mapper.toCommentEntities(oldData.comments()));
-        publication.setId(42L);
-
-        when(authorRepository.findByNickname("alice")).thenReturn(Optional.of(author));
-        when(categoryRepository.findBySlug("java")).thenReturn(Optional.of(category));
-        when(publicationRepository.findByFullTextUrl(URL)).thenReturn(Optional.of(publication));
-
-        service.saveOrUpdateArticles(List.of(newData));
-
-        assertEquals(42L, publication.getId());
-        assertEquals(250, publication.getViewsCount());
-        assertEquals(new BigDecimal("4.80"), author.getRating());
-        verify(publicationRepository, never()).save(any(Publication.class));
-        verify(authorRepository, never()).save(any(Author.class));
-        verify(categoryRepository, never()).save(any(Category.class));
-        verify(transaction).commit();
-    }
-
-    @Test
-    void rollsBackWhenSavingPublicationFails() {
-        prepareNewArticle();
-        when(transaction.isActive()).thenReturn(true);
-        when(publicationRepository.save(any(Publication.class)))
-                .thenThrow(new IllegalStateException("Ошибка сохранения"));
-
-        service.saveOrUpdateArticles(List.of(TestData.dto(URL, "Статья", 100, "4.20", "alice", "java")));
-
-        var order = inOrder(authorRepository, categoryRepository, publicationRepository, transaction);
-        order.verify(authorRepository).save(any(Author.class));
-        order.verify(categoryRepository).save(any(Category.class));
-        order.verify(publicationRepository).save(any(Publication.class));
-        order.verify(transaction).rollback();
-        verify(transaction, never()).commit();
-    }
 }

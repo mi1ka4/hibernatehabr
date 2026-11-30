@@ -1,0 +1,1636 @@
+2026-11-30 14:23:28.508 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:23:28.509 - binding parameter (1:VARCHAR) <- [michaael]
+2026-11-30 14:23:28.575 - insert into Author (followers_count,name,nickname,rating) values (?,?,?,?)
+2026-11-30 14:23:28.577 - binding parameter (1:INTEGER) <- [null]
+2026-11-30 14:23:28.577 - binding parameter (2:VARCHAR) <- [Михаил]
+2026-11-30 14:23:28.577 - binding parameter (3:VARCHAR) <- [michaael]
+2026-11-30 14:23:28.577 - binding parameter (4:NUMERIC) <- [5.00]
+2026-11-30 14:23:28.611 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:28.611 - binding parameter (1:VARCHAR) <- [open_source]
+2026-11-30 14:23:28.624 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:28.624 - binding parameter (1:VARCHAR) <- [artificial_intelligence]
+2026-11-30 14:23:28.626 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:28.626 - binding parameter (1:VARCHAR) <- [internet_of_things]
+2026-11-30 14:23:28.627 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:28.627 - binding parameter (1:VARCHAR) <- [internet_of_things]
+2026-11-30 14:23:28.627 - binding parameter (2:VARCHAR) <- [Интернет вещей]
+2026-11-30 14:23:28.631 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:28.631 - binding parameter (1:VARCHAR) <- [scada]
+2026-11-30 14:23:28.633 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:28.633 - binding parameter (1:VARCHAR) <- [scada]
+2026-11-30 14:23:28.633 - binding parameter (2:VARCHAR) <- [SCADA]
+2026-11-30 14:23:28.636 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:28.636 - binding parameter (1:VARCHAR) <- [soft]
+2026-11-30 14:23:28.637 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:28.637 - binding parameter (1:VARCHAR) <- [soft]
+2026-11-30 14:23:28.637 - binding parameter (2:VARCHAR) <- [Софт]
+2026-11-30 14:23:28.686 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:23:28.686 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114030/]
+2026-11-30 14:23:28.704 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:28.705 - binding parameter (1:BIGINT) <- [1]
+2026-11-30 14:23:28.736 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:28.737 - binding parameter (1:BIGINT) <- [47]
+2026-11-30 14:23:28.740 - insert into Publication (author_id,preview_text,published_at,reading_time,title,views_count) values (?,?,?,?,?,?)
+2026-11-30 14:23:28.740 - binding parameter (1:BIGINT) <- [21]
+2026-11-30 14:23:28.740 - binding parameter (2:VARCHAR) <- [Сразу скажу: наша платформа ISPF (IoT Solutions Platform Framework) не заменит все программы для IoT, MES, ERP на свете, и доказывать это я не собираюсь. Платформа - это всего лишь основа, на которой собирают системы для производства. Оборудование подключают к сети, оператор видит на экране, что происходит, система поднимает тревогу при аварии, хранит историю и ведёт учёт. Бизнес процессы идут так, как задумано. Всё это в одной программе, на своём сервере. Код открыт и его может посмотреть любой. Меня зовут Свиридов Михаил, я руковожу компанией «ИОТ Решения» из Твери. Около десяти лет мы делали проекты на чужих платформах. Расскажу, почему в какой-то момент решили сделать свою, как это было и что получилось. Получилось пока не всё.]
+2026-11-30 14:23:28.741 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:19:42]
+2026-11-30 14:23:28.742 - binding parameter (4:INTEGER) <- [5]
+2026-11-30 14:23:28.742 - binding parameter (5:VARCHAR) <- [Десять лет на чужих платформах: зачем мы сделали свою и что из этого вышло]
+2026-11-30 14:23:28.742 - binding parameter (6:INTEGER) <- [0]
+2026-11-30 14:23:28.764 - insert into Info (full_text_url,image_url,publication_id) values (?,?,?)
+2026-11-30 14:23:28.765 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114030/]
+2026-11-30 14:23:28.765 - binding parameter (2:VARCHAR) <- [https://habrastorage.org/r/w780/extt/17/f7/d5/17f7d5798cca64f5a89a485730f6cea4.jpg]
+2026-11-30 14:23:28.765 - binding parameter (3:BIGINT) <- [21]
+2026-11-30 14:23:28.777 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:28.777 - binding parameter (1:BIGINT) <- [21]
+2026-11-30 14:23:28.777 - binding parameter (2:BIGINT) <- [50]
+2026-11-30 14:23:28.779 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:28.779 - binding parameter (1:BIGINT) <- [21]
+2026-11-30 14:23:28.780 - binding parameter (2:BIGINT) <- [1]
+2026-11-30 14:23:28.780 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:28.780 - binding parameter (1:BIGINT) <- [21]
+2026-11-30 14:23:28.780 - binding parameter (2:BIGINT) <- [47]
+2026-11-30 14:23:28.781 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:28.781 - binding parameter (1:BIGINT) <- [21]
+2026-11-30 14:23:28.781 - binding parameter (2:BIGINT) <- [49]
+2026-11-30 14:23:28.782 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:28.782 - binding parameter (1:BIGINT) <- [21]
+2026-11-30 14:23:28.782 - binding parameter (2:BIGINT) <- [48]
+2026-11-30 14:23:28.789 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:23:28.789 - binding parameter (1:VARCHAR) <- [masasibata]
+2026-11-30 14:23:28.792 - insert into Author (followers_count,name,nickname,rating) values (?,?,?,?)
+2026-11-30 14:23:28.792 - binding parameter (1:INTEGER) <- [null]
+2026-11-30 14:23:28.792 - binding parameter (2:VARCHAR) <- [Артем]
+2026-11-30 14:23:28.792 - binding parameter (3:VARCHAR) <- [masasibata]
+2026-11-30 14:23:28.792 - binding parameter (4:NUMERIC) <- [null]
+2026-11-30 14:23:28.795 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:28.795 - binding parameter (1:VARCHAR) <- [infosecurity]
+2026-11-30 14:23:28.797 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:28.797 - binding parameter (1:VARCHAR) <- [s_admin]
+2026-11-30 14:23:28.798 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:28.798 - binding parameter (1:VARCHAR) <- [s_admin]
+2026-11-30 14:23:28.798 - binding parameter (2:VARCHAR) <- [Серверное администрирование]
+2026-11-30 14:23:28.801 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:28.801 - binding parameter (1:VARCHAR) <- [sys_admin]
+2026-11-30 14:23:28.802 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:28.803 - binding parameter (1:VARCHAR) <- [sys_admin]
+2026-11-30 14:23:28.803 - binding parameter (2:VARCHAR) <- [Системное администрирование]
+2026-11-30 14:23:28.805 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:28.805 - binding parameter (1:VARCHAR) <- [network_technologies]
+2026-11-30 14:23:28.806 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:28.806 - binding parameter (1:VARCHAR) <- [network_technologies]
+2026-11-30 14:23:28.806 - binding parameter (2:VARCHAR) <- [Сетевые технологии]
+2026-11-30 14:23:28.808 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:28.808 - binding parameter (1:VARCHAR) <- [hosting]
+2026-11-30 14:23:28.810 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:23:28.810 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114028/]
+2026-11-30 14:23:28.811 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:28.811 - binding parameter (1:BIGINT) <- [42]
+2026-11-30 14:23:28.814 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:28.814 - binding parameter (1:BIGINT) <- [39]
+2026-11-30 14:23:28.816 - insert into Publication (author_id,preview_text,published_at,reading_time,title,views_count) values (?,?,?,?,?,?)
+2026-11-30 14:23:28.816 - binding parameter (1:BIGINT) <- [22]
+2026-11-30 14:23:28.817 - binding parameter (2:VARCHAR) <- [8 сентября в поддержку написал клиент: «Вчера мы установили ваш антибот, однако доля роботного трафика по прежнему высокая… более 20%». К письму был приложен скриншот Метрики. Я делаю BotHunt, сервис защиты сайтов от ботов. Он стоит перед сайтом как обратный прокси: домен смотрит на наши узлы, мы проверяем запрос и только потом передаём его серверу клиента. Письма вроде этого приходят после подключения регулярно, и почти всегда причина одна. Защита работает, а боты в неё просто не заходят. Я проверил DNS у сайтов наших клиентов: почти у каждого пятого адрес сервера до сих пор виден через поддомен. Под катом: откуда боты берут адрес, как увидеть обход в Метрике и как закрыть сервер.]
+2026-11-30 14:23:28.817 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:16:31]
+2026-11-30 14:23:28.818 - binding parameter (4:INTEGER) <- [7]
+2026-11-30 14:23:28.818 - binding parameter (5:VARCHAR) <- [Ваш сайт за защитой, а его настоящий IP знает весь интернет]
+2026-11-30 14:23:28.818 - binding parameter (6:INTEGER) <- [42]
+2026-11-30 14:23:28.821 - insert into Info (full_text_url,image_url,publication_id) values (?,?,?)
+2026-11-30 14:23:28.821 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114028/]
+2026-11-30 14:23:28.821 - binding parameter (2:VARCHAR) <- [https://habrastorage.org/r/w1560/extt/ea/d6/b7/ead6b7f2c8a06251cb66f743704b875a.png]
+2026-11-30 14:23:28.821 - binding parameter (3:BIGINT) <- [22]
+2026-11-30 14:23:28.824 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:28.824 - binding parameter (1:BIGINT) <- [22]
+2026-11-30 14:23:28.824 - binding parameter (2:BIGINT) <- [51]
+2026-11-30 14:23:28.825 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:28.825 - binding parameter (1:BIGINT) <- [22]
+2026-11-30 14:23:28.825 - binding parameter (2:BIGINT) <- [53]
+2026-11-30 14:23:28.826 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:28.826 - binding parameter (1:BIGINT) <- [22]
+2026-11-30 14:23:28.826 - binding parameter (2:BIGINT) <- [52]
+2026-11-30 14:23:28.827 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:28.827 - binding parameter (1:BIGINT) <- [22]
+2026-11-30 14:23:28.827 - binding parameter (2:BIGINT) <- [42]
+2026-11-30 14:23:28.828 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:28.828 - binding parameter (1:BIGINT) <- [22]
+2026-11-30 14:23:28.828 - binding parameter (2:BIGINT) <- [39]
+2026-11-30 14:23:28.830 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:23:28.830 - binding parameter (1:VARCHAR) <- [ai_bro]
+2026-11-30 14:23:28.831 - insert into Author (followers_count,name,nickname,rating) values (?,?,?,?)
+2026-11-30 14:23:28.831 - binding parameter (1:INTEGER) <- [null]
+2026-11-30 14:23:28.831 - binding parameter (2:VARCHAR) <- [ai_bro]
+2026-11-30 14:23:28.831 - binding parameter (3:VARCHAR) <- [ai_bro]
+2026-11-30 14:23:28.831 - binding parameter (4:NUMERIC) <- [4.80]
+2026-11-30 14:23:28.835 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:28.835 - binding parameter (1:VARCHAR) <- [maths]
+2026-11-30 14:23:28.837 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:28.837 - binding parameter (1:VARCHAR) <- [maths]
+2026-11-30 14:23:28.838 - binding parameter (2:VARCHAR) <- [Математика]
+2026-11-30 14:23:28.840 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:23:28.840 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/companies/speshu_ai/articles/1114022/]
+2026-11-30 14:23:28.841 - insert into Publication (author_id,preview_text,published_at,reading_time,title,views_count) values (?,?,?,?,?,?)
+2026-11-30 14:23:28.841 - binding parameter (1:BIGINT) <- [23]
+2026-11-30 14:23:28.842 - binding parameter (2:VARCHAR) <- [Исследователь Anthropic Левент Альпёге опубликовал доказательство гипотезы Римана, над которым около шести недель работал вместе с Claude. На следующий день специалисты по системе Lean подтвердили: код доказывает именно то утверждение, которое сформулировали математики, и проходит несколько независимых проверок. Но у доказательства оказалась необычная форма: 17 млн строк кода и всего четыре страницы авторских пояснений. Проверить логическую цепочку удалось за сутки. Чтобы понять, какие идеи позволили решить задачу, поставленную 167 лет назад, понадобились совсем другие инструменты. Что именно проверили за сутки Гипотеза Римана связана с тем, насколько точно можно предсказать количество простых чисел до заданной границы. Сама формулировка говорит о другом математическом объекте — дзета-функции Римана. Гипотеза утверждает, что все её нетривиальные нули лежат на одной вертикальной прямой в комплексной плоскости: их действительная часть равна ½. Именно расположение этих нулей определяет, насколько число простых може]
+2026-11-30 14:23:28.842 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:10:43]
+2026-11-30 14:23:28.842 - binding parameter (4:INTEGER) <- [3]
+2026-11-30 14:23:28.842 - binding parameter (5:VARCHAR) <- [Гипотеза Римана: доказательство в 17 млн строк от Anthropic]
+2026-11-30 14:23:28.842 - binding parameter (6:INTEGER) <- [391]
+2026-11-30 14:23:28.845 - insert into comments (author_name,publication_id,published_at,text) values (?,?,?,?)
+2026-11-30 14:23:28.845 - binding parameter (1:VARCHAR) <- [Vytian]
+2026-11-30 14:23:28.845 - binding parameter (2:BIGINT) <- [23]
+2026-11-30 14:23:28.845 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:16:11]
+2026-11-30 14:23:28.845 - binding parameter (4:VARCHAR) <- [Да это все фигня. Вот прошлонедельные слухи про p=bqp и вроде бы следующее из него p=np -- вот это было бы жестко. Но вроде пока подзаглохло. Хотя, может, просто кого надо нахлобучили, и надо понимать это как завязку истории с атомной бомбой.]
+2026-11-30 14:23:28.853 - insert into comments (author_name,publication_id,published_at,text) values (?,?,?,?)
+2026-11-30 14:23:28.853 - binding parameter (1:VARCHAR) <- [predpremi]
+2026-11-30 14:23:28.853 - binding parameter (2:BIGINT) <- [23]
+2026-11-30 14:23:28.854 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:19:25]
+2026-11-30 14:23:28.854 - binding parameter (4:VARCHAR) <- [Прочитал про Гипотезу Римана и эти 17 миллионов строк кода от Claude, и, честно говоря, потерял нить где-то на дзета-функциях. Все эти "нетривиальные нули" на "вертикальной прямой в комплексной плоскости" звучат крайне абстрактно для меня. Я понимаю, что это фундаментальная математика, но так и не уловил, в чем реальная, практическая ценность этого доказательства. Для чего это нужно в прикладном смысле и как это может повлиять на что-то за пределами чисто академических исследований?]
+2026-11-30 14:23:28.856 - insert into Info (full_text_url,image_url,publication_id) values (?,?,?)
+2026-11-30 14:23:28.856 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/companies/speshu_ai/articles/1114022/]
+2026-11-30 14:23:28.856 - binding parameter (2:VARCHAR) <- [https://habrastorage.org/r/w780/extt/6b/0a/db/6b0adbeecb3afcb37b7935c381b459f8.jpg]
+2026-11-30 14:23:28.856 - binding parameter (3:BIGINT) <- [23]
+2026-11-30 14:23:28.858 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:28.858 - binding parameter (1:BIGINT) <- [23]
+2026-11-30 14:23:28.858 - binding parameter (2:BIGINT) <- [54]
+2026-11-30 14:23:28.860 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:23:28.861 - binding parameter (1:VARCHAR) <- [LechimAI]
+2026-11-30 14:23:28.862 - insert into Author (followers_count,name,nickname,rating) values (?,?,?,?)
+2026-11-30 14:23:28.863 - binding parameter (1:INTEGER) <- [2]
+2026-11-30 14:23:28.863 - binding parameter (2:VARCHAR) <- [Илья Налетов]
+2026-11-30 14:23:28.863 - binding parameter (3:VARCHAR) <- [LechimAI]
+2026-11-30 14:23:28.863 - binding parameter (4:NUMERIC) <- [10.50]
+2026-11-30 14:23:28.865 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:28.866 - binding parameter (1:VARCHAR) <- [machine_learning]
+2026-11-30 14:23:28.869 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:28.870 - binding parameter (1:VARCHAR) <- [artificial_intelligence]
+2026-11-30 14:23:28.872 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:28.872 - binding parameter (1:VARCHAR) <- [python]
+2026-11-30 14:23:28.873 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:28.873 - binding parameter (1:VARCHAR) <- [python]
+2026-11-30 14:23:28.873 - binding parameter (2:VARCHAR) <- [Python]
+2026-11-30 14:23:28.876 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:28.876 - binding parameter (1:VARCHAR) <- [hi]
+2026-11-30 14:23:28.877 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:28.877 - binding parameter (1:VARCHAR) <- [hi]
+2026-11-30 14:23:28.877 - binding parameter (2:VARCHAR) <- [Высоконагруженные системы]
+2026-11-30 14:23:28.879 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:23:28.880 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/companies/3opinion/articles/1113900/]
+2026-11-30 14:23:28.881 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:28.881 - binding parameter (1:BIGINT) <- [45]
+2026-11-30 14:23:28.884 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:28.885 - binding parameter (1:BIGINT) <- [1]
+2026-11-30 14:23:28.892 - insert into Publication (author_id,preview_text,published_at,reading_time,title,views_count) values (?,?,?,?,?,?)
+2026-11-30 14:23:28.892 - binding parameter (1:BIGINT) <- [24]
+2026-11-30 14:23:28.892 - binding parameter (2:VARCHAR) <- [Привет, Хабр! На связи ТМ. ТЕХ — техническая команда компании «Платформа Третье Мнение». Здесь рассказываем о технической стороне разработки медицинского ИИ. В первой части — «Как мы масштабировали обработку медицинских изображений с помощью Ray» — мы рассказали, зачем нашей ML-команде понадобился Ray и как собрать на нем распределенное приложение из обычных Python-функций. Теперь обещанное продолжение: разберем, с чем столкнулись уже при работе с Ray Serve, — потребление памяти, ray::IDLE, Object Store и передачу крупных объектов между deployment'ами.]
+2026-11-30 14:23:28.892 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:07:55]
+2026-11-30 14:23:28.893 - binding parameter (4:INTEGER) <- [9]
+2026-11-30 14:23:28.893 - binding parameter (5:VARCHAR) <- [Большая сила — большая ответственность: чему нас научил Ray Serve. Часть 2]
+2026-11-30 14:23:28.893 - binding parameter (6:INTEGER) <- [525]
+2026-11-30 14:23:28.895 - insert into Info (full_text_url,image_url,publication_id) values (?,?,?)
+2026-11-30 14:23:28.895 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/companies/3opinion/articles/1113900/]
+2026-11-30 14:23:28.895 - binding parameter (2:VARCHAR) <- [https://habrastorage.org/r/w1560/extt/c6/21/a2/c621a22608a0c23795da57c7ea440d8b.png]
+2026-11-30 14:23:28.895 - binding parameter (3:BIGINT) <- [24]
+2026-11-30 14:23:28.898 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:28.898 - binding parameter (1:BIGINT) <- [24]
+2026-11-30 14:23:28.898 - binding parameter (2:BIGINT) <- [45]
+2026-11-30 14:23:28.899 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:28.899 - binding parameter (1:BIGINT) <- [24]
+2026-11-30 14:23:28.899 - binding parameter (2:BIGINT) <- [1]
+2026-11-30 14:23:28.900 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:28.901 - binding parameter (1:BIGINT) <- [24]
+2026-11-30 14:23:28.901 - binding parameter (2:BIGINT) <- [55]
+2026-11-30 14:23:28.902 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:28.902 - binding parameter (1:BIGINT) <- [24]
+2026-11-30 14:23:28.902 - binding parameter (2:BIGINT) <- [56]
+2026-11-30 14:23:28.904 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:23:28.904 - binding parameter (1:VARCHAR) <- [maybe_elf]
+2026-11-30 14:23:28.906 - insert into Author (followers_count,name,nickname,rating) values (?,?,?,?)
+2026-11-30 14:23:28.906 - binding parameter (1:INTEGER) <- [621]
+2026-11-30 14:23:28.906 - binding parameter (2:VARCHAR) <- [maybe_elf]
+2026-11-30 14:23:28.906 - binding parameter (3:VARCHAR) <- [maybe_elf]
+2026-11-30 14:23:28.906 - binding parameter (4:NUMERIC) <- [1058.30]
+2026-11-30 14:23:28.908 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:28.908 - binding parameter (1:VARCHAR) <- [videocards]
+2026-11-30 14:23:28.909 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:28.909 - binding parameter (1:VARCHAR) <- [videocards]
+2026-11-30 14:23:28.909 - binding parameter (2:VARCHAR) <- [Видеокарты]
+2026-11-30 14:23:28.911 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:28.911 - binding parameter (1:VARCHAR) <- [storages]
+2026-11-30 14:23:28.912 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:28.912 - binding parameter (1:VARCHAR) <- [storages]
+2026-11-30 14:23:28.912 - binding parameter (2:VARCHAR) <- [Накопители]
+2026-11-30 14:23:28.914 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:28.914 - binding parameter (1:VARCHAR) <- [hardware]
+2026-11-30 14:23:28.915 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:28.915 - binding parameter (1:VARCHAR) <- [hardware]
+2026-11-30 14:23:28.915 - binding parameter (2:VARCHAR) <- [Компьютерное железо]
+2026-11-30 14:23:28.918 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:28.918 - binding parameter (1:VARCHAR) <- [soft]
+2026-11-30 14:23:28.920 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:28.920 - binding parameter (1:VARCHAR) <- [games]
+2026-11-30 14:23:28.921 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:28.922 - binding parameter (1:VARCHAR) <- [games]
+2026-11-30 14:23:28.922 - binding parameter (2:VARCHAR) <- [Игры и игровые консоли]
+2026-11-30 14:23:28.924 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:23:28.924 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114014/]
+2026-11-30 14:23:28.926 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:28.926 - binding parameter (1:BIGINT) <- [50]
+2026-11-30 14:23:28.928 - insert into Publication (author_id,preview_text,published_at,reading_time,title,views_count) values (?,?,?,?,?,?)
+2026-11-30 14:23:28.928 - binding parameter (1:BIGINT) <- [25]
+2026-11-30 14:23:28.928 - binding parameter (2:VARCHAR) <- [Один из владельцев игрового ноутбука с драйверами Nvidia Game Ready выяснил, что процесс NVContainer записал около 27 ТБ данных на совершенно новый 2-терабайтный NVMe‑накопитель Micron всего за несколько месяцев использования. За это время ресурс накопителя сократился до 97%.]
+2026-11-30 14:23:28.929 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:07:36]
+2026-11-30 14:23:28.929 - binding parameter (4:INTEGER) <- [2]
+2026-11-30 14:23:28.929 - binding parameter (5:VARCHAR) <- [Из‑за бага в драйвере Nvidia у пользователя записалось 27 ТБ на SSD за пять месяцев]
+2026-11-30 14:23:28.929 - binding parameter (6:INTEGER) <- [494]
+2026-11-30 14:23:28.931 - insert into Info (full_text_url,image_url,publication_id) values (?,?,?)
+2026-11-30 14:23:28.931 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114014/]
+2026-11-30 14:23:28.931 - binding parameter (2:VARCHAR) <- [https://habrastorage.org/extt/e6/0b/9b/e60b9b5ebec7ad19447c1c80445d01f8.JPG]
+2026-11-30 14:23:28.931 - binding parameter (3:BIGINT) <- [25]
+2026-11-30 14:23:28.936 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:28.936 - binding parameter (1:BIGINT) <- [25]
+2026-11-30 14:23:28.936 - binding parameter (2:BIGINT) <- [50]
+2026-11-30 14:23:28.937 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:28.937 - binding parameter (1:BIGINT) <- [25]
+2026-11-30 14:23:28.937 - binding parameter (2:BIGINT) <- [57]
+2026-11-30 14:23:28.938 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:28.938 - binding parameter (1:BIGINT) <- [25]
+2026-11-30 14:23:28.938 - binding parameter (2:BIGINT) <- [59]
+2026-11-30 14:23:28.939 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:28.939 - binding parameter (1:BIGINT) <- [25]
+2026-11-30 14:23:28.939 - binding parameter (2:BIGINT) <- [60]
+2026-11-30 14:23:28.939 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:28.940 - binding parameter (1:BIGINT) <- [25]
+2026-11-30 14:23:28.940 - binding parameter (2:BIGINT) <- [58]
+2026-11-30 14:23:28.941 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:23:28.942 - binding parameter (1:VARCHAR) <- [ihar76]
+2026-11-30 14:23:28.943 - insert into Author (followers_count,name,nickname,rating) values (?,?,?,?)
+2026-11-30 14:23:28.943 - binding parameter (1:INTEGER) <- [3]
+2026-11-30 14:23:28.943 - binding parameter (2:VARCHAR) <- [Игорь Иванюто]
+2026-11-30 14:23:28.943 - binding parameter (3:VARCHAR) <- [ihar76]
+2026-11-30 14:23:28.943 - binding parameter (4:NUMERIC) <- [7.00]
+2026-11-30 14:23:28.945 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:28.945 - binding parameter (1:VARCHAR) <- [go]
+2026-11-30 14:23:28.946 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:28.946 - binding parameter (1:VARCHAR) <- [go]
+2026-11-30 14:23:28.946 - binding parameter (2:VARCHAR) <- [Go]
+2026-11-30 14:23:28.947 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:28.947 - binding parameter (1:VARCHAR) <- [analysis_design]
+2026-11-30 14:23:28.949 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:28.949 - binding parameter (1:VARCHAR) <- [network_technologies]
+2026-11-30 14:23:28.951 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:28.951 - binding parameter (1:VARCHAR) <- [pm]
+2026-11-30 14:23:28.953 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:28.953 - binding parameter (1:VARCHAR) <- [pm]
+2026-11-30 14:23:28.953 - binding parameter (2:VARCHAR) <- [Управление проектами]
+2026-11-30 14:23:28.955 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:23:28.955 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114020/]
+2026-11-30 14:23:28.956 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:28.956 - binding parameter (1:BIGINT) <- [53]
+2026-11-30 14:23:28.958 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:28.958 - binding parameter (1:BIGINT) <- [34]
+2026-11-30 14:23:28.960 - insert into Publication (author_id,preview_text,published_at,reading_time,title,views_count) values (?,?,?,?,?,?)
+2026-11-30 14:23:28.960 - binding parameter (1:BIGINT) <- [26]
+2026-11-30 14:23:28.960 - binding parameter (2:VARCHAR) <- [Когда микросервисов становится много, вокруг обычного HTTP быстро вырастает зоопарк из discovery, маршрутизации, ретраев и корреляции. Рассказываю, как я собираю на Go лёгкий HTTP/JSON-координатор MeshHub с логической адресацией, Long Polling и честными границами at-most-once – без тяжёлого брокера и лишних иллюзий.]
+2026-11-30 14:23:28.960 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:06:28]
+2026-11-30 14:23:28.960 - binding parameter (4:INTEGER) <- [10]
+2026-11-30 14:23:28.961 - binding parameter (5:VARCHAR) <- [MeshHub: HTTP/JSON-координатор для межсервисной коммуникации]
+2026-11-30 14:23:28.961 - binding parameter (6:INTEGER) <- [497]
+2026-11-30 14:23:28.962 - insert into Info (full_text_url,image_url,publication_id) values (?,?,?)
+2026-11-30 14:23:28.962 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114020/]
+2026-11-30 14:23:28.962 - binding parameter (2:VARCHAR) <- [https://habrastorage.org/r/w780/extt/a1/6c/39/a16c39d9e15518f69b2a83317445bfe8.jpeg]
+2026-11-30 14:23:28.962 - binding parameter (3:BIGINT) <- [26]
+2026-11-30 14:23:28.964 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:28.965 - binding parameter (1:BIGINT) <- [26]
+2026-11-30 14:23:28.965 - binding parameter (2:BIGINT) <- [53]
+2026-11-30 14:23:28.965 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:28.966 - binding parameter (1:BIGINT) <- [26]
+2026-11-30 14:23:28.966 - binding parameter (2:BIGINT) <- [61]
+2026-11-30 14:23:28.966 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:28.966 - binding parameter (1:BIGINT) <- [26]
+2026-11-30 14:23:28.966 - binding parameter (2:BIGINT) <- [34]
+2026-11-30 14:23:28.968 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:28.968 - binding parameter (1:BIGINT) <- [26]
+2026-11-30 14:23:28.968 - binding parameter (2:BIGINT) <- [62]
+2026-11-30 14:23:28.970 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:23:28.970 - binding parameter (1:VARCHAR) <- [reddice]
+2026-11-30 14:23:28.972 - insert into Author (followers_count,name,nickname,rating) values (?,?,?,?)
+2026-11-30 14:23:28.972 - binding parameter (1:INTEGER) <- [4]
+2026-11-30 14:23:28.972 - binding parameter (2:VARCHAR) <- [Егор Федотов]
+2026-11-30 14:23:28.972 - binding parameter (3:VARCHAR) <- [reddice]
+2026-11-30 14:23:28.972 - binding parameter (4:NUMERIC) <- [8.90]
+2026-11-30 14:23:28.974 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:28.974 - binding parameter (1:VARCHAR) <- [artificial_intelligence]
+2026-11-30 14:23:28.975 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:28.975 - binding parameter (1:VARCHAR) <- [itcompanies]
+2026-11-30 14:23:28.977 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:23:28.977 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114016/]
+2026-11-30 14:23:28.978 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:28.978 - binding parameter (1:BIGINT) <- [1]
+2026-11-30 14:23:28.988 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:28.989 - binding parameter (1:BIGINT) <- [20]
+2026-11-30 14:23:28.991 - insert into Publication (author_id,preview_text,published_at,reading_time,title,views_count) values (?,?,?,?,?,?)
+2026-11-30 14:23:28.991 - binding parameter (1:BIGINT) <- [27]
+2026-11-30 14:23:28.991 - binding parameter (2:VARCHAR) <- [Обещанные 18 месяцев за 100 ₽ превратились в 6. На форумах Google появляются сообщения о других отменах, даже от тех, у кого были активны номер и тариф Jio.]
+2026-11-30 14:23:28.991 - binding parameter (3:TIMESTAMP) <- [2026-11-30T13:58:24]
+2026-11-30 14:23:28.992 - binding parameter (4:INTEGER) <- [1]
+2026-11-30 14:23:28.992 - binding parameter (5:VARCHAR) <- [Сначала Anthropic, теперь Google? Получил письмо об отмене подписки AI Pro]
+2026-11-30 14:23:28.992 - binding parameter (6:INTEGER) <- [1033]
+2026-11-30 14:23:28.993 - insert into comments (author_name,publication_id,published_at,text) values (?,?,?,?)
+2026-11-30 14:23:28.994 - binding parameter (1:VARCHAR) <- [achekalin]
+2026-11-30 14:23:28.994 - binding parameter (2:BIGINT) <- [27]
+2026-11-30 14:23:28.994 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:09:19]
+2026-11-30 14:23:28.994 - binding parameter (4:VARCHAR) <- [Просчитался, но где?
+Вы извините, мы все ищем акции и лучшие условия, но все такие логины/аккаунты - они сделаны с целью. Целью не вашей, а целью Гугла, и цель эта явно была не раздать ресурсы почти бесплатно, а что-то более интересное - да, интересное гуглу.
+Получается, работа акка целые полгода - это не ваше "заработал", а гугловское "пропустили".
+Те, конечно, обидно, но посмотрите проще - полгода-то вы получили, все равно неплохая экономия!]
+2026-11-30 14:23:28.996 - insert into Info (full_text_url,image_url,publication_id) values (?,?,?)
+2026-11-30 14:23:28.996 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114016/]
+2026-11-30 14:23:28.996 - binding parameter (2:VARCHAR) <- [https://habrastorage.org/r/w780/extt/54/68/07/54680738a5250f61f69dc02a3b0d485a.jpg]
+2026-11-30 14:23:28.996 - binding parameter (3:BIGINT) <- [27]
+2026-11-30 14:23:29.000 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.001 - binding parameter (1:BIGINT) <- [27]
+2026-11-30 14:23:29.001 - binding parameter (2:BIGINT) <- [1]
+2026-11-30 14:23:29.002 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.002 - binding parameter (1:BIGINT) <- [27]
+2026-11-30 14:23:29.002 - binding parameter (2:BIGINT) <- [20]
+2026-11-30 14:23:29.004 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:23:29.004 - binding parameter (1:VARCHAR) <- [GIGAIDECommunity]
+2026-11-30 14:23:29.005 - insert into Author (followers_count,name,nickname,rating) values (?,?,?,?)
+2026-11-30 14:23:29.005 - binding parameter (1:INTEGER) <- [17]
+2026-11-30 14:23:29.005 - binding parameter (2:VARCHAR) <- [Слекеничс Андрей]
+2026-11-30 14:23:29.005 - binding parameter (3:VARCHAR) <- [GIGAIDECommunity]
+2026-11-30 14:23:29.005 - binding parameter (4:NUMERIC) <- [90.20]
+2026-11-30 14:23:29.007 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.007 - binding parameter (1:VARCHAR) <- [txt_ide]
+2026-11-30 14:23:29.008 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:29.008 - binding parameter (1:VARCHAR) <- [txt_ide]
+2026-11-30 14:23:29.008 - binding parameter (2:VARCHAR) <- [Текстовые редакторы и IDE]
+2026-11-30 14:23:29.009 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.010 - binding parameter (1:VARCHAR) <- [ruby]
+2026-11-30 14:23:29.011 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:29.011 - binding parameter (1:VARCHAR) <- [ruby]
+2026-11-30 14:23:29.011 - binding parameter (2:VARCHAR) <- [Ruby]
+2026-11-30 14:23:29.012 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.012 - binding parameter (1:VARCHAR) <- [ror]
+2026-11-30 14:23:29.013 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:29.014 - binding parameter (1:VARCHAR) <- [ror]
+2026-11-30 14:23:29.014 - binding parameter (2:VARCHAR) <- [Ruby on Rails]
+2026-11-30 14:23:29.015 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.015 - binding parameter (1:VARCHAR) <- [programming]
+2026-11-30 14:23:29.018 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:23:29.019 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/companies/sberbank/articles/1112574/]
+2026-11-30 14:23:29.020 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:29.020 - binding parameter (1:BIGINT) <- [27]
+2026-11-30 14:23:29.022 - insert into Publication (author_id,preview_text,published_at,reading_time,title,views_count) values (?,?,?,?,?,?)
+2026-11-30 14:23:29.023 - binding parameter (1:BIGINT) <- [28]
+2026-11-30 14:23:29.023 - binding parameter (2:VARCHAR) <- [В Ruby многое можно сделать в несколько строк. Но вокруг большого проекта остаются Gemfile, Rake, RSpec, отладчик и управление версиями интерпретатора. Особенно если Ruby — лишь часть мультиязычной системы. Хочется, чтобы при переходе между Ruby-сервисом, Java-бэкендом и интерфейсом на TypeScript менялся файл, а не вся среда разработки. Мы продолжаем развивать GigaIDE как единую среду для разных стеков. После C#, Go, Rust и C/C++ добавили поддержку Ruby. Плагин Ruby объединяет редактор, Bundler, Rake, тесты и отладку в привычных окнах IDE.]
+2026-11-30 14:23:29.023 - binding parameter (3:TIMESTAMP) <- [2026-11-30T13:54:37]
+2026-11-30 14:23:29.023 - binding parameter (4:INTEGER) <- [3]
+2026-11-30 14:23:29.023 - binding parameter (5:VARCHAR) <- [Ruby теперь в GigaIDE: ruby-lsp, отладка и тесты в одном окне]
+2026-11-30 14:23:29.023 - binding parameter (6:INTEGER) <- [1114]
+2026-11-30 14:23:29.024 - insert into Info (full_text_url,image_url,publication_id) values (?,?,?)
+2026-11-30 14:23:29.025 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/companies/sberbank/articles/1112574/]
+2026-11-30 14:23:29.025 - binding parameter (2:VARCHAR) <- [https://habrastorage.org/r/w780/extt/93/58/86/93588635d13510eb23090acc7764ced9.jpg]
+2026-11-30 14:23:29.025 - binding parameter (3:BIGINT) <- [28]
+2026-11-30 14:23:29.028 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.028 - binding parameter (1:BIGINT) <- [28]
+2026-11-30 14:23:29.028 - binding parameter (2:BIGINT) <- [64]
+2026-11-30 14:23:29.028 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.029 - binding parameter (1:BIGINT) <- [28]
+2026-11-30 14:23:29.029 - binding parameter (2:BIGINT) <- [63]
+2026-11-30 14:23:29.029 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.029 - binding parameter (1:BIGINT) <- [28]
+2026-11-30 14:23:29.029 - binding parameter (2:BIGINT) <- [65]
+2026-11-30 14:23:29.030 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.030 - binding parameter (1:BIGINT) <- [28]
+2026-11-30 14:23:29.030 - binding parameter (2:BIGINT) <- [27]
+2026-11-30 14:23:29.032 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:23:29.032 - binding parameter (1:VARCHAR) <- [nik_gorbunova]
+2026-11-30 14:23:29.033 - insert into Author (followers_count,name,nickname,rating) values (?,?,?,?)
+2026-11-30 14:23:29.033 - binding parameter (1:INTEGER) <- [null]
+2026-11-30 14:23:29.033 - binding parameter (2:VARCHAR) <- [nik_gorbunova]
+2026-11-30 14:23:29.033 - binding parameter (3:VARCHAR) <- [nik_gorbunova]
+2026-11-30 14:23:29.033 - binding parameter (4:NUMERIC) <- [null]
+2026-11-30 14:23:29.035 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.035 - binding parameter (1:VARCHAR) <- [tech_events]
+2026-11-30 14:23:29.037 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:29.037 - binding parameter (1:VARCHAR) <- [tech_events]
+2026-11-30 14:23:29.037 - binding parameter (2:VARCHAR) <- [Конференции]
+2026-11-30 14:23:29.039 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:23:29.039 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/companies/ingos_it/articles/1114012/]
+2026-11-30 14:23:29.040 - insert into Publication (author_id,preview_text,published_at,reading_time,title,views_count) values (?,?,?,?,?,?)
+2026-11-30 14:23:29.040 - binding parameter (1:BIGINT) <- [29]
+2026-11-30 14:23:29.040 - binding parameter (2:VARCHAR) <- [Всем привет! 30 ноября и 1 декабря на крупнейшей IT-конференции Highload++ в кампусе «Сколково» (Московская область, ул. Новая, д. 100) «Ингосстрах» приглашает вас присоединиться к нашим активностям. 30 ноября в 16:15 в зале "Рио-де-Жанейро" Евгений Денисов, лидер центра цифрового развития, проведет мастер-класс «ИИ-агент за 90 минут: от идеи до продакшена». Это деловая игра, где вы в роли команды разработчиков будете решать реальную задачу заказчика. Глубокие знания ML не требуются — важно умение выстраивать процессы. Мы на практике разберем, как использовать ИИ как партнера: для анализа вариантов, поиска ошибок и генерации тестов. Победит не тот, кто быстро собрал прототип, а тот, кто обеспечил надежность и управляемость системы. Важно для участников мастер-класса: возьмите с собой ноутбук с доступом к Wi-Fi. Дополнительное ПО устанавливать не нужно, все материалы предоставим на месте. А на продуктовой аллее представим платформу IMAN — инструмент для создания и промышленной эксплуатации корпоративных AI-агентов. Мы покажем, как сделать работу агента предсказуемой и безопасной: с полной трассировкой, разграничением прав доступа и защитой данных внутри периметра компании. Вы увидите, как агент масштабируется и обновляется без остановки сервисов, работая так же стабильно, как любая критичная система. Приходите знакомиться с IMAN и прокачивать навыки работы с ИИ-агентами!]
+2026-11-30 14:23:29.041 - binding parameter (3:TIMESTAMP) <- [2026-11-30T13:47:28]
+2026-11-30 14:23:29.041 - binding parameter (4:INTEGER) <- [1]
+2026-11-30 14:23:29.041 - binding parameter (5:VARCHAR) <- [«Ингосстрах» на Highload++]
+2026-11-30 14:23:29.041 - binding parameter (6:INTEGER) <- [1476]
+2026-11-30 14:23:29.042 - insert into Info (full_text_url,image_url,publication_id) values (?,?,?)
+2026-11-30 14:23:29.043 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/companies/ingos_it/articles/1114012/]
+2026-11-30 14:23:29.043 - binding parameter (2:VARCHAR) <- [https://habrastorage.org/r/w1560/extt/74/89/17/748917fed333799802d6679e4f51f169.png]
+2026-11-30 14:23:29.043 - binding parameter (3:BIGINT) <- [29]
+2026-11-30 14:23:29.045 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.045 - binding parameter (1:BIGINT) <- [29]
+2026-11-30 14:23:29.045 - binding parameter (2:BIGINT) <- [66]
+2026-11-30 14:23:29.047 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:23:29.047 - binding parameter (1:VARCHAR) <- [denis-19]
+2026-11-30 14:23:29.051 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.051 - binding parameter (1:VARCHAR) <- [instant_messaging]
+2026-11-30 14:23:29.052 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:29.053 - binding parameter (1:VARCHAR) <- [instant_messaging]
+2026-11-30 14:23:29.053 - binding parameter (2:VARCHAR) <- [Мессенджеры]
+2026-11-30 14:23:29.056 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.056 - binding parameter (1:VARCHAR) <- [transport]
+2026-11-30 14:23:29.058 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.058 - binding parameter (1:VARCHAR) <- [cloud_services]
+2026-11-30 14:23:29.059 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:29.059 - binding parameter (1:VARCHAR) <- [cloud_services]
+2026-11-30 14:23:29.059 - binding parameter (2:VARCHAR) <- [Облачные сервисы]
+2026-11-30 14:23:29.061 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.061 - binding parameter (1:VARCHAR) <- [urban]
+2026-11-30 14:23:29.062 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:29.062 - binding parameter (1:VARCHAR) <- [urban]
+2026-11-30 14:23:29.062 - binding parameter (2:VARCHAR) <- [Урбанизм]
+2026-11-30 14:23:29.064 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.064 - binding parameter (1:VARCHAR) <- [infosecurity]
+2026-11-30 14:23:29.066 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:23:29.066 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114008/]
+2026-11-30 14:23:29.068 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:29.069 - binding parameter (1:BIGINT) <- [6]
+2026-11-30 14:23:29.071 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:29.071 - binding parameter (1:BIGINT) <- [39]
+2026-11-30 14:23:29.074 - insert into Publication (author_id,preview_text,published_at,reading_time,title,views_count) values (?,?,?,?,?,?)
+2026-11-30 14:23:29.074 - binding parameter (1:BIGINT) <- [19]
+2026-11-30 14:23:29.074 - binding parameter (2:VARCHAR) <- [Минтранс РФ и Ситуационно‑информационный центр Минтранса РФ запустили в мессенджере «Макс» чат‑бот «Такси РФ» (taxilegal_bot). Сервис позволяет быстро проверить лицензию такси по государственному номеру автомобиля во время поездки.]
+2026-11-30 14:23:29.074 - binding parameter (3:TIMESTAMP) <- [2026-11-30T13:47:10]
+2026-11-30 14:23:29.074 - binding parameter (4:INTEGER) <- [1]
+2026-11-30 14:23:29.074 - binding parameter (5:VARCHAR) <- [Минтранс выпустил чат‑бота «Такси РФ» для проверки легальности такси]
+2026-11-30 14:23:29.074 - binding parameter (6:INTEGER) <- [1421]
+2026-11-30 14:23:29.075 - insert into comments (author_name,publication_id,published_at,text) values (?,?,?,?)
+2026-11-30 14:23:29.076 - binding parameter (1:VARCHAR) <- [KbRadar]
+2026-11-30 14:23:29.076 - binding parameter (2:BIGINT) <- [30]
+2026-11-30 14:23:29.076 - binding parameter (3:TIMESTAMP) <- [2026-11-30T13:59:14]
+2026-11-30 14:23:29.076 - binding parameter (4:VARCHAR) <- [Такси станет дороже, время подачи увеличится.]
+2026-11-30 14:23:29.077 - insert into comments (author_name,publication_id,published_at,text) values (?,?,?,?)
+2026-11-30 14:23:29.077 - binding parameter (1:VARCHAR) <- [JBFW]
+2026-11-30 14:23:29.077 - binding parameter (2:BIGINT) <- [30]
+2026-11-30 14:23:29.077 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:04:17]
+2026-11-30 14:23:29.078 - binding parameter (4:VARCHAR) <- [Ответ на известную фразу "Вам шашечки, или ехать?" становится теперь далеко не однозначным...]
+2026-11-30 14:23:29.079 - insert into Info (full_text_url,image_url,publication_id) values (?,?,?)
+2026-11-30 14:23:29.079 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114008/]
+2026-11-30 14:23:29.079 - binding parameter (2:VARCHAR) <- [https://habrastorage.org/r/w1560/extt/09/de/bb/09debb5298548378c0c6fcebfcb113a7.png]
+2026-11-30 14:23:29.079 - binding parameter (3:BIGINT) <- [30]
+2026-11-30 14:23:29.089 - update Author set followers_count=?,name=?,nickname=?,rating=? where id=?
+2026-11-30 14:23:29.089 - binding parameter (1:INTEGER) <- [1861]
+2026-11-30 14:23:29.090 - binding parameter (2:VARCHAR) <- [Денис]
+2026-11-30 14:23:29.090 - binding parameter (3:VARCHAR) <- [denis-19]
+2026-11-30 14:23:29.090 - binding parameter (4:NUMERIC) <- [1359.90]
+2026-11-30 14:23:29.090 - binding parameter (5:BIGINT) <- [19]
+2026-11-30 14:23:29.097 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.097 - binding parameter (1:BIGINT) <- [30]
+2026-11-30 14:23:29.097 - binding parameter (2:BIGINT) <- [67]
+2026-11-30 14:23:29.098 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.098 - binding parameter (1:BIGINT) <- [30]
+2026-11-30 14:23:29.098 - binding parameter (2:BIGINT) <- [68]
+2026-11-30 14:23:29.098 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.098 - binding parameter (1:BIGINT) <- [30]
+2026-11-30 14:23:29.098 - binding parameter (2:BIGINT) <- [6]
+2026-11-30 14:23:29.099 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.099 - binding parameter (1:BIGINT) <- [30]
+2026-11-30 14:23:29.099 - binding parameter (2:BIGINT) <- [39]
+2026-11-30 14:23:29.100 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.100 - binding parameter (1:BIGINT) <- [30]
+2026-11-30 14:23:29.100 - binding parameter (2:BIGINT) <- [69]
+2026-11-30 14:23:29.103 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:23:29.103 - binding parameter (1:VARCHAR) <- [academicmaslow]
+2026-11-30 14:23:29.104 - insert into Author (followers_count,name,nickname,rating) values (?,?,?,?)
+2026-11-30 14:23:29.105 - binding parameter (1:INTEGER) <- [16]
+2026-11-30 14:23:29.105 - binding parameter (2:VARCHAR) <- [Андрей Маслов]
+2026-11-30 14:23:29.105 - binding parameter (3:VARCHAR) <- [academicmaslow]
+2026-11-30 14:23:29.105 - binding parameter (4:NUMERIC) <- [5.00]
+2026-11-30 14:23:29.106 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.107 - binding parameter (1:VARCHAR) <- [design]
+2026-11-30 14:23:29.107 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:29.107 - binding parameter (1:VARCHAR) <- [design]
+2026-11-30 14:23:29.108 - binding parameter (2:VARCHAR) <- [Дизайн]
+2026-11-30 14:23:29.109 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.109 - binding parameter (1:VARCHAR) <- [graph_design]
+2026-11-30 14:23:29.110 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:29.110 - binding parameter (1:VARCHAR) <- [graph_design]
+2026-11-30 14:23:29.110 - binding parameter (2:VARCHAR) <- [Графический дизайн]
+2026-11-30 14:23:29.111 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.111 - binding parameter (1:VARCHAR) <- [DIY]
+2026-11-30 14:23:29.112 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:29.112 - binding parameter (1:VARCHAR) <- [DIY]
+2026-11-30 14:23:29.112 - binding parameter (2:VARCHAR) <- [DIY или Сделай сам]
+2026-11-30 14:23:29.113 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.114 - binding parameter (1:VARCHAR) <- [logic_games]
+2026-11-30 14:23:29.114 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:29.114 - binding parameter (1:VARCHAR) <- [logic_games]
+2026-11-30 14:23:29.114 - binding parameter (2:VARCHAR) <- [Логические игры]
+2026-11-30 14:23:29.116 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.116 - binding parameter (1:VARCHAR) <- [zadachki]
+2026-11-30 14:23:29.119 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:23:29.119 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114006/]
+2026-11-30 14:23:29.120 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:29.120 - binding parameter (1:BIGINT) <- [11]
+2026-11-30 14:23:29.122 - insert into Publication (author_id,preview_text,published_at,reading_time,title,views_count) values (?,?,?,?,?,?)
+2026-11-30 14:23:29.122 - binding parameter (1:BIGINT) <- [30]
+2026-11-30 14:23:29.122 - binding parameter (2:VARCHAR) <- [Необычное визуальное восприятие картин из кубиков Рубика обуславливается законами оптики. Поэтому даже простые односторонние мозаики выглядят эффектно, особенно, когда смотришь на них через экран телефона. А если проектировать кубическую мозаику объемной, например, зеркальной двусторонней или изоморфной угловой, то в процесс ее создания придется добавить изрядную порцию математики. В начале года я писал про 3D-мозаики и скульптуры из кубиков Рубика, где показывал примеры трехмерных мозаик с изображениями на трех плоскостях, сливающимися в одно. Сам я раньше не пробовал создавать такие мозаики. И вот, наконец, решил разобраться, как это работает.]
+2026-11-30 14:23:29.122 - binding parameter (3:TIMESTAMP) <- [2026-11-30T13:45:39]
+2026-11-30 14:23:29.122 - binding parameter (4:INTEGER) <- [2]
+2026-11-30 14:23:29.122 - binding parameter (5:VARCHAR) <- [Оптические иллюзии на мозаиках из кубиков Рубика: как я собирал трехгранную 3D-мозаику]
+2026-11-30 14:23:29.122 - binding parameter (6:INTEGER) <- [1464]
+2026-11-30 14:23:29.123 - insert into Info (full_text_url,image_url,publication_id) values (?,?,?)
+2026-11-30 14:23:29.124 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114006/]
+2026-11-30 14:23:29.124 - binding parameter (2:VARCHAR) <- [https://habrastorage.org/r/w780/extt/31/de/03/31de03db6aba0fd97dc59372e4275811.jpg]
+2026-11-30 14:23:29.124 - binding parameter (3:BIGINT) <- [31]
+2026-11-30 14:23:29.125 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.126 - binding parameter (1:BIGINT) <- [31]
+2026-11-30 14:23:29.126 - binding parameter (2:BIGINT) <- [70]
+2026-11-30 14:23:29.126 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.126 - binding parameter (1:BIGINT) <- [31]
+2026-11-30 14:23:29.126 - binding parameter (2:BIGINT) <- [71]
+2026-11-30 14:23:29.127 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.127 - binding parameter (1:BIGINT) <- [31]
+2026-11-30 14:23:29.127 - binding parameter (2:BIGINT) <- [11]
+2026-11-30 14:23:29.127 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.127 - binding parameter (1:BIGINT) <- [31]
+2026-11-30 14:23:29.127 - binding parameter (2:BIGINT) <- [73]
+2026-11-30 14:23:29.128 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.128 - binding parameter (1:BIGINT) <- [31]
+2026-11-30 14:23:29.128 - binding parameter (2:BIGINT) <- [72]
+2026-11-30 14:23:29.130 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:23:29.130 - binding parameter (1:VARCHAR) <- [Travis_Macrif]
+2026-11-30 14:23:29.131 - insert into Author (followers_count,name,nickname,rating) values (?,?,?,?)
+2026-11-30 14:23:29.131 - binding parameter (1:INTEGER) <- [217]
+2026-11-30 14:23:29.131 - binding parameter (2:VARCHAR) <- [Руслан]
+2026-11-30 14:23:29.131 - binding parameter (3:VARCHAR) <- [Travis_Macrif]
+2026-11-30 14:23:29.131 - binding parameter (4:NUMERIC) <- [679.60]
+2026-11-30 14:23:29.132 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.132 - binding parameter (1:VARCHAR) <- [artificial_intelligence]
+2026-11-30 14:23:29.135 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.135 - binding parameter (1:VARCHAR) <- [social_networks]
+2026-11-30 14:23:29.136 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:29.137 - binding parameter (1:VARCHAR) <- [social_networks]
+2026-11-30 14:23:29.137 - binding parameter (2:VARCHAR) <- [Социальные сети]
+2026-11-30 14:23:29.138 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.138 - binding parameter (1:VARCHAR) <- [copyright]
+2026-11-30 14:23:29.139 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:29.139 - binding parameter (1:VARCHAR) <- [copyright]
+2026-11-30 14:23:29.139 - binding parameter (2:VARCHAR) <- [Копирайт]
+2026-11-30 14:23:29.141 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.141 - binding parameter (1:VARCHAR) <- [image_processing]
+2026-11-30 14:23:29.142 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:29.142 - binding parameter (1:VARCHAR) <- [image_processing]
+2026-11-30 14:23:29.142 - binding parameter (2:VARCHAR) <- [Обработка изображений]
+2026-11-30 14:23:29.144 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:23:29.144 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114004/]
+2026-11-30 14:23:29.145 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:29.145 - binding parameter (1:BIGINT) <- [1]
+2026-11-30 14:23:29.152 - insert into Publication (author_id,preview_text,published_at,reading_time,title,views_count) values (?,?,?,?,?,?)
+2026-11-30 14:23:29.153 - binding parameter (1:BIGINT) <- [31]
+2026-11-30 14:23:29.153 - binding parameter (2:VARCHAR) <- [Независимые художники и иллюстраторы покидают социальные сети Facebook** и Instagram** из‑за распространения сгенерированного искусственным интеллектом контента и политики Meta* в отношении нейросетей. Об этом пишет телекомпания CNN, которая поговорила более чем с 10 художниками.]
+2026-11-30 14:23:29.153 - binding parameter (3:TIMESTAMP) <- [2026-11-30T13:41:26]
+2026-11-30 14:23:29.153 - binding parameter (4:INTEGER) <- [2]
+2026-11-30 14:23:29.153 - binding parameter (5:VARCHAR) <- [Художники покидают Facebook** и Instagram** из‑за опасений, что ИИ украдёт их работы]
+2026-11-30 14:23:29.153 - binding parameter (6:INTEGER) <- [1636]
+2026-11-30 14:23:29.154 - insert into Info (full_text_url,image_url,publication_id) values (?,?,?)
+2026-11-30 14:23:29.155 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114004/]
+2026-11-30 14:23:29.155 - binding parameter (2:VARCHAR) <- [https://habrastorage.org/r/w780/extt/a4/cd/9c/a4cd9c43c9237362f524de63b31d9d6d.jpg]
+2026-11-30 14:23:29.155 - binding parameter (3:BIGINT) <- [32]
+2026-11-30 14:23:29.159 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.159 - binding parameter (1:BIGINT) <- [32]
+2026-11-30 14:23:29.159 - binding parameter (2:BIGINT) <- [76]
+2026-11-30 14:23:29.160 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.160 - binding parameter (1:BIGINT) <- [32]
+2026-11-30 14:23:29.160 - binding parameter (2:BIGINT) <- [74]
+2026-11-30 14:23:29.160 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.160 - binding parameter (1:BIGINT) <- [32]
+2026-11-30 14:23:29.160 - binding parameter (2:BIGINT) <- [1]
+2026-11-30 14:23:29.161 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.161 - binding parameter (1:BIGINT) <- [32]
+2026-11-30 14:23:29.161 - binding parameter (2:BIGINT) <- [75]
+2026-11-30 14:23:29.163 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:23:29.163 - binding parameter (1:VARCHAR) <- [maybe_elf]
+2026-11-30 14:23:29.165 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.165 - binding parameter (1:VARCHAR) <- [gadgets]
+2026-11-30 14:23:29.166 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:29.166 - binding parameter (1:VARCHAR) <- [gadgets]
+2026-11-30 14:23:29.166 - binding parameter (2:VARCHAR) <- [Гаджеты]
+2026-11-30 14:23:29.169 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.169 - binding parameter (1:VARCHAR) <- [sound]
+2026-11-30 14:23:29.170 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:29.170 - binding parameter (1:VARCHAR) <- [sound]
+2026-11-30 14:23:29.170 - binding parameter (2:VARCHAR) <- [Звук]
+2026-11-30 14:23:29.172 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.172 - binding parameter (1:VARCHAR) <- [artificial_intelligence]
+2026-11-30 14:23:29.174 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.174 - binding parameter (1:VARCHAR) <- [wearable_electronics]
+2026-11-30 14:23:29.175 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:29.175 - binding parameter (1:VARCHAR) <- [wearable_electronics]
+2026-11-30 14:23:29.175 - binding parameter (2:VARCHAR) <- [Носимая электроника]
+2026-11-30 14:23:29.177 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.177 - binding parameter (1:VARCHAR) <- [popular_science]
+2026-11-30 14:23:29.178 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:23:29.178 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114000/]
+2026-11-30 14:23:29.179 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:29.180 - binding parameter (1:BIGINT) <- [9]
+2026-11-30 14:23:29.182 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:29.182 - binding parameter (1:BIGINT) <- [1]
+2026-11-30 14:23:29.192 - insert into Publication (author_id,preview_text,published_at,reading_time,title,views_count) values (?,?,?,?,?,?)
+2026-11-30 14:23:29.192 - binding parameter (1:BIGINT) <- [25]
+2026-11-30 14:23:29.192 - binding parameter (2:VARCHAR) <- [Исследователи из лаборатории Sensing, Interaction & Perception Lab (SIPLAB) разработали устройство InvisiSpeech, распознающее слова, которые человек произносит «про себя» — беззвучно, но с естественной артикуляцией. Оно крепится подобно небольшой стоматологической брекет‑системе между коренным зубом и щекой.]
+2026-11-30 14:23:29.192 - binding parameter (3:TIMESTAMP) <- [2026-11-30T13:37:16]
+2026-11-30 14:23:29.193 - binding parameter (4:INTEGER) <- [4]
+2026-11-30 14:23:29.193 - binding parameter (5:VARCHAR) <- [Исследователи разработали зубной датчик для распознавания беззвучной речи]
+2026-11-30 14:23:29.193 - binding parameter (6:INTEGER) <- [1966]
+2026-11-30 14:23:29.194 - insert into Info (full_text_url,image_url,publication_id) values (?,?,?)
+2026-11-30 14:23:29.194 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114000/]
+2026-11-30 14:23:29.194 - binding parameter (2:VARCHAR) <- [https://habrastorage.org/r/w780/extt/55/61/82/5561822037e7f165643dd79041bbdca2.jpg]
+2026-11-30 14:23:29.194 - binding parameter (3:BIGINT) <- [33]
+2026-11-30 14:23:29.197 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.197 - binding parameter (1:BIGINT) <- [33]
+2026-11-30 14:23:29.197 - binding parameter (2:BIGINT) <- [9]
+2026-11-30 14:23:29.198 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.198 - binding parameter (1:BIGINT) <- [33]
+2026-11-30 14:23:29.198 - binding parameter (2:BIGINT) <- [78]
+2026-11-30 14:23:29.199 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.199 - binding parameter (1:BIGINT) <- [33]
+2026-11-30 14:23:29.199 - binding parameter (2:BIGINT) <- [1]
+2026-11-30 14:23:29.199 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.199 - binding parameter (1:BIGINT) <- [33]
+2026-11-30 14:23:29.199 - binding parameter (2:BIGINT) <- [79]
+2026-11-30 14:23:29.201 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.201 - binding parameter (1:BIGINT) <- [33]
+2026-11-30 14:23:29.201 - binding parameter (2:BIGINT) <- [77]
+2026-11-30 14:23:29.204 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:23:29.204 - binding parameter (1:VARCHAR) <- [arzikulov]
+2026-11-30 14:23:29.205 - insert into Author (followers_count,name,nickname,rating) values (?,?,?,?)
+2026-11-30 14:23:29.205 - binding parameter (1:INTEGER) <- [null]
+2026-11-30 14:23:29.205 - binding parameter (2:VARCHAR) <- [arzikulov]
+2026-11-30 14:23:29.206 - binding parameter (3:VARCHAR) <- [arzikulov]
+2026-11-30 14:23:29.206 - binding parameter (4:NUMERIC) <- [null]
+2026-11-30 14:23:29.209 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.209 - binding parameter (1:VARCHAR) <- [open_source]
+2026-11-30 14:23:29.210 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.211 - binding parameter (1:VARCHAR) <- [artificial_intelligence]
+2026-11-30 14:23:29.212 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:23:29.212 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/companies/bothub/articles/1112778/]
+2026-11-30 14:23:29.213 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:29.213 - binding parameter (1:BIGINT) <- [1]
+2026-11-30 14:23:29.220 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:29.220 - binding parameter (1:BIGINT) <- [47]
+2026-11-30 14:23:29.223 - insert into Publication (author_id,preview_text,published_at,reading_time,title,views_count) values (?,?,?,?,?,?)
+2026-11-30 14:23:29.223 - binding parameter (1:BIGINT) <- [32]
+2026-11-30 14:23:29.223 - binding parameter (2:VARCHAR) <- [В ноябре n8n Labs представила новый продукт — персонального ИИ-агента Nod. В документации к приложению указано, что Nod может взаимодействовать с платформой n8n (что такое n8n и как с ним работать). Именно эта функция меня заинтересовала. Установил приложение на Windows 11 и протестировал на нескольких задачах: оплата сервера и создание воркфлоу на n8n. Первая часть статьи посвящена краткому обзору приложения, во второй части представлен тест на задачах, в том числе задача в связке с n8n.]
+2026-11-30 14:23:29.223 - binding parameter (3:TIMESTAMP) <- [2026-11-30T13:25:57]
+2026-11-30 14:23:29.223 - binding parameter (4:INTEGER) <- [13]
+2026-11-30 14:23:29.223 - binding parameter (5:VARCHAR) <- [Я не программист, но собрал воркфлоу с ИИ-узлом на n8n за час. Тестирую ИИ-агента Nod]
+2026-11-30 14:23:29.223 - binding parameter (6:INTEGER) <- [2569]
+2026-11-30 14:23:29.225 - insert into Info (full_text_url,image_url,publication_id) values (?,?,?)
+2026-11-30 14:23:29.225 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/companies/bothub/articles/1112778/]
+2026-11-30 14:23:29.225 - binding parameter (2:VARCHAR) <- [https://habrastorage.org/r/w1560/extt/ef/b0/31/efb0318a37d77331f6412cae4629df61.png]
+2026-11-30 14:23:29.225 - binding parameter (3:BIGINT) <- [34]
+2026-11-30 14:23:29.227 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.227 - binding parameter (1:BIGINT) <- [34]
+2026-11-30 14:23:29.227 - binding parameter (2:BIGINT) <- [1]
+2026-11-30 14:23:29.228 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.228 - binding parameter (1:BIGINT) <- [34]
+2026-11-30 14:23:29.228 - binding parameter (2:BIGINT) <- [47]
+2026-11-30 14:23:29.230 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:23:29.230 - binding parameter (1:VARCHAR) <- [Stepik]
+2026-11-30 14:23:29.231 - insert into Author (followers_count,name,nickname,rating) values (?,?,?,?)
+2026-11-30 14:23:29.231 - binding parameter (1:INTEGER) <- [15]
+2026-11-30 14:23:29.231 - binding parameter (2:VARCHAR) <- [Степан Мамонтов]
+2026-11-30 14:23:29.231 - binding parameter (3:VARCHAR) <- [Stepik]
+2026-11-30 14:23:29.231 - binding parameter (4:NUMERIC) <- [null]
+2026-11-30 14:23:29.233 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.233 - binding parameter (1:VARCHAR) <- [branding]
+2026-11-30 14:23:29.234 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:29.235 - binding parameter (1:VARCHAR) <- [branding]
+2026-11-30 14:23:29.235 - binding parameter (2:VARCHAR) <- [Брендинг]
+2026-11-30 14:23:29.236 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.236 - binding parameter (1:VARCHAR) <- [sound]
+2026-11-30 14:23:29.238 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.238 - binding parameter (1:VARCHAR) <- [conversion]
+2026-11-30 14:23:29.240 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.240 - binding parameter (1:VARCHAR) <- [media_management]
+2026-11-30 14:23:29.241 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:29.241 - binding parameter (1:VARCHAR) <- [media_management]
+2026-11-30 14:23:29.241 - binding parameter (2:VARCHAR) <- [Управление медиа]
+2026-11-30 14:23:29.243 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:23:29.243 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1113990/]
+2026-11-30 14:23:29.243 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:29.243 - binding parameter (1:BIGINT) <- [78]
+2026-11-30 14:23:29.245 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:29.245 - binding parameter (1:BIGINT) <- [13]
+2026-11-30 14:23:29.247 - insert into Publication (author_id,preview_text,published_at,reading_time,title,views_count) values (?,?,?,?,?,?)
+2026-11-30 14:23:29.247 - binding parameter (1:BIGINT) <- [33]
+2026-11-30 14:23:29.247 - binding parameter (2:VARCHAR) <- [Для бизнеса важен бренд, это мы все знаем. Сейчас бренд - это визуальный стиль, фирменная палитра, типографика, композиция, набор визуальных элементов, особо удачливые резервируют за собой цвета. Все мы знаем желтый, зеленый, красный банк. А про музыку и звук забывают. Сейчас выбор музыки - это либо личные предпочтения владельца, максимум лично отобранный управляющим плейлист, а сотрудники все равно периодически переключают треки по собственному вкусу. При этом музыка важная часть бренда и среды, в которой клиент взаимодействует, такая же важная, как интерьер, освещение или визуальное оформление. В этой статье я разберу, как спроектировать звучание бизнеса так же системно, как его визуальную идентичность, опираясь на исследования.]
+2026-11-30 14:23:29.247 - binding parameter (3:TIMESTAMP) <- [2026-11-30T13:20:14]
+2026-11-30 14:23:29.247 - binding parameter (4:INTEGER) <- [8]
+2026-11-30 14:23:29.247 - binding parameter (5:VARCHAR) <- [От фоновой музыки к аудиобренду: как спроектировать звучание бизнеса]
+2026-11-30 14:23:29.247 - binding parameter (6:INTEGER) <- [2616]
+2026-11-30 14:23:29.249 - insert into Info (full_text_url,image_url,publication_id) values (?,?,?)
+2026-11-30 14:23:29.249 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1113990/]
+2026-11-30 14:23:29.249 - binding parameter (2:VARCHAR) <- [https://habrastorage.org/r/w780/extt/d1/06/fd/d106fdf88b7424c1519733fa2bfbd955.jpg]
+2026-11-30 14:23:29.249 - binding parameter (3:BIGINT) <- [35]
+2026-11-30 14:23:29.251 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.251 - binding parameter (1:BIGINT) <- [35]
+2026-11-30 14:23:29.251 - binding parameter (2:BIGINT) <- [78]
+2026-11-30 14:23:29.252 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.252 - binding parameter (1:BIGINT) <- [35]
+2026-11-30 14:23:29.252 - binding parameter (2:BIGINT) <- [13]
+2026-11-30 14:23:29.253 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.253 - binding parameter (1:BIGINT) <- [35]
+2026-11-30 14:23:29.253 - binding parameter (2:BIGINT) <- [81]
+2026-11-30 14:23:29.253 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.253 - binding parameter (1:BIGINT) <- [35]
+2026-11-30 14:23:29.253 - binding parameter (2:BIGINT) <- [80]
+2026-11-30 14:23:29.255 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:23:29.255 - binding parameter (1:VARCHAR) <- [boldyrev_igor]
+2026-11-30 14:23:29.256 - insert into Author (followers_count,name,nickname,rating) values (?,?,?,?)
+2026-11-30 14:23:29.256 - binding parameter (1:INTEGER) <- [3]
+2026-11-30 14:23:29.256 - binding parameter (2:VARCHAR) <- [Игорь]
+2026-11-30 14:23:29.256 - binding parameter (3:VARCHAR) <- [boldyrev_igor]
+2026-11-30 14:23:29.256 - binding parameter (4:NUMERIC) <- [null]
+2026-11-30 14:23:29.257 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.258 - binding parameter (1:VARCHAR) <- [matlab]
+2026-11-30 14:23:29.258 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:29.259 - binding parameter (1:VARCHAR) <- [matlab]
+2026-11-30 14:23:29.259 - binding parameter (2:VARCHAR) <- [Matlab]
+2026-11-30 14:23:29.260 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.260 - binding parameter (1:VARCHAR) <- [algorithms]
+2026-11-30 14:23:29.261 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:29.261 - binding parameter (1:VARCHAR) <- [algorithms]
+2026-11-30 14:23:29.261 - binding parameter (2:VARCHAR) <- [Алгоритмы]
+2026-11-30 14:23:29.262 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.262 - binding parameter (1:VARCHAR) <- [engineering_systems]
+2026-11-30 14:23:29.263 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:29.263 - binding parameter (1:VARCHAR) <- [engineering_systems]
+2026-11-30 14:23:29.263 - binding parameter (2:VARCHAR) <- [Инженерные системы]
+2026-11-30 14:23:29.265 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.265 - binding parameter (1:VARCHAR) <- [maths]
+2026-11-30 14:23:29.266 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.266 - binding parameter (1:VARCHAR) <- [controllers]
+2026-11-30 14:23:29.267 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:29.267 - binding parameter (1:VARCHAR) <- [controllers]
+2026-11-30 14:23:29.267 - binding parameter (2:VARCHAR) <- [Программирование микроконтроллеров]
+2026-11-30 14:23:29.269 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:23:29.269 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1113984/]
+2026-11-30 14:23:29.269 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:29.269 - binding parameter (1:BIGINT) <- [54]
+2026-11-30 14:23:29.271 - insert into Publication (author_id,preview_text,published_at,reading_time,title,views_count) values (?,?,?,?,?,?)
+2026-11-30 14:23:29.271 - binding parameter (1:BIGINT) <- [34]
+2026-11-30 14:23:29.271 - binding parameter (2:VARCHAR) <- [Бездатчиковое векторное управление весьма актуально, так как позволяет уменьшить сложность, габарит и повысить отказоустойчивость электропривода, построенного на платформе СДПМ. На данный момент для разработки подобных систем используются наблюдатели с обратной связью, работающей в скользящем (релейном) режиме, что обеспечивает необходимый уровень робастной устойчивости наблюдателя, но не позволяет добиться достаточной точности наблюдения вследствие релейного характера обратной связи наблюдателя. В предлагаемой публикации рассмотрен синтез бездатчикового векторного управления СДПМ, обозначены трудности данного подхода и возможное направление решение задачи синтеза бездатчикового управления СДПМ на основе классического нелинейного наблюдателя Луенбергера]
+2026-11-30 14:23:29.272 - binding parameter (3:TIMESTAMP) <- [2026-11-30T13:13:07]
+2026-11-30 14:23:29.272 - binding parameter (4:INTEGER) <- [1]
+2026-11-30 14:23:29.272 - binding parameter (5:VARCHAR) <- [Синтез бездатчикового векторного управления СДПМ на основе нелинейного наблюдателя Луенбергера в SimInTech]
+2026-11-30 14:23:29.272 - binding parameter (6:INTEGER) <- [2875]
+2026-11-30 14:23:29.276 - insert into Info (full_text_url,image_url,publication_id) values (?,?,?)
+2026-11-30 14:23:29.276 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1113984/]
+2026-11-30 14:23:29.276 - binding parameter (2:VARCHAR) <- [https://habrastorage.org/r/w1560/extt/0d/26/e1/0d26e1d857cd893ce1aff01b0d515360.png]
+2026-11-30 14:23:29.276 - binding parameter (3:BIGINT) <- [36]
+2026-11-30 14:23:29.277 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.278 - binding parameter (1:BIGINT) <- [36]
+2026-11-30 14:23:29.278 - binding parameter (2:BIGINT) <- [82]
+2026-11-30 14:23:29.278 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.278 - binding parameter (1:BIGINT) <- [36]
+2026-11-30 14:23:29.278 - binding parameter (2:BIGINT) <- [83]
+2026-11-30 14:23:29.279 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.279 - binding parameter (1:BIGINT) <- [36]
+2026-11-30 14:23:29.279 - binding parameter (2:BIGINT) <- [54]
+2026-11-30 14:23:29.279 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.279 - binding parameter (1:BIGINT) <- [36]
+2026-11-30 14:23:29.280 - binding parameter (2:BIGINT) <- [84]
+2026-11-30 14:23:29.280 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.280 - binding parameter (1:BIGINT) <- [36]
+2026-11-30 14:23:29.280 - binding parameter (2:BIGINT) <- [85]
+2026-11-30 14:23:29.282 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:23:29.282 - binding parameter (1:VARCHAR) <- [ELF19]
+2026-11-30 14:23:29.283 - insert into Author (followers_count,name,nickname,rating) values (?,?,?,?)
+2026-11-30 14:23:29.283 - binding parameter (1:INTEGER) <- [6]
+2026-11-30 14:23:29.283 - binding parameter (2:VARCHAR) <- [Дарья Черёмухина]
+2026-11-30 14:23:29.283 - binding parameter (3:VARCHAR) <- [ELF19]
+2026-11-30 14:23:29.283 - binding parameter (4:NUMERIC) <- [null]
+2026-11-30 14:23:29.284 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.285 - binding parameter (1:VARCHAR) <- [artificial_intelligence]
+2026-11-30 14:23:29.286 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.286 - binding parameter (1:VARCHAR) <- [contentmarketing]
+2026-11-30 14:23:29.287 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:23:29.288 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/companies/bothub/articles/1113980/]
+2026-11-30 14:23:29.288 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:29.288 - binding parameter (1:BIGINT) <- [1]
+2026-11-30 14:23:29.294 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:29.294 - binding parameter (1:BIGINT) <- [25]
+2026-11-30 14:23:29.296 - insert into Publication (author_id,preview_text,published_at,reading_time,title,views_count) values (?,?,?,?,?,?)
+2026-11-30 14:23:29.296 - binding parameter (1:BIGINT) <- [35]
+2026-11-30 14:23:29.296 - binding parameter (2:VARCHAR) <- [Редакция присылает автору черновик от модели и просит «только сверить цифры и причесать». Редактору надо понять, дешевле ли так выпускать тексты. Автору — оценить заказ и договориться, входят ли в цену работа с источниками, переписка с клиентом и правки после согласования. Предлагаю провести такую проверку на своих материалах. Один и тот же кейс готовим вручную и в двух прогонах с моделью — со всеми исходниками в запросе и с поиском по файлам. На примере с кодом разбираем ошибку в одном факте и считаем, сколько стоит довести текст до приёмки. По этому расчёту редакция может решить, что поручить модели и за что платить автору. Дальше посмотрим, как такие решения меняют заказы и с какой работы смогут начать новички.]
+2026-11-30 14:23:29.296 - binding parameter (3:TIMESTAMP) <- [2026-11-30T13:10:46]
+2026-11-30 14:23:29.296 - binding parameter (4:INTEGER) <- [9]
+2026-11-30 14:23:29.296 - binding parameter (5:VARCHAR) <- [Что останется автору, когда первый черновик пишет ИИ?]
+2026-11-30 14:23:29.296 - binding parameter (6:INTEGER) <- [2517]
+2026-11-30 14:23:29.297 - insert into Info (full_text_url,image_url,publication_id) values (?,?,?)
+2026-11-30 14:23:29.298 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/companies/bothub/articles/1113980/]
+2026-11-30 14:23:29.298 - binding parameter (2:VARCHAR) <- [https://habrastorage.org/r/w1560/extt/d7/31/ef/d731ef8d12d84c403e44d3b0b68af8a8.png]
+2026-11-30 14:23:29.298 - binding parameter (3:BIGINT) <- [37]
+2026-11-30 14:23:29.301 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.301 - binding parameter (1:BIGINT) <- [37]
+2026-11-30 14:23:29.301 - binding parameter (2:BIGINT) <- [1]
+2026-11-30 14:23:29.302 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.302 - binding parameter (1:BIGINT) <- [37]
+2026-11-30 14:23:29.302 - binding parameter (2:BIGINT) <- [25]
+2026-11-30 14:23:29.304 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:23:29.304 - binding parameter (1:VARCHAR) <- [IT-BASTION]
+2026-11-30 14:23:29.305 - insert into Author (followers_count,name,nickname,rating) values (?,?,?,?)
+2026-11-30 14:23:29.305 - binding parameter (1:INTEGER) <- [12]
+2026-11-30 14:23:29.305 - binding parameter (2:VARCHAR) <- [«АйТи Бастион»]
+2026-11-30 14:23:29.306 - binding parameter (3:VARCHAR) <- [IT-BASTION]
+2026-11-30 14:23:29.306 - binding parameter (4:NUMERIC) <- [3.00]
+2026-11-30 14:23:29.307 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.307 - binding parameter (1:VARCHAR) <- [it-infrastructure]
+2026-11-30 14:23:29.309 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.309 - binding parameter (1:VARCHAR) <- [network_technologies]
+2026-11-30 14:23:29.310 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.311 - binding parameter (1:VARCHAR) <- [business_models]
+2026-11-30 14:23:29.312 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.312 - binding parameter (1:VARCHAR) <- [infosecurity]
+2026-11-30 14:23:29.314 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:23:29.314 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/companies/best_pam/articles/1113972/]
+2026-11-30 14:23:29.315 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:29.315 - binding parameter (1:BIGINT) <- [53]
+2026-11-30 14:23:29.317 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:29.317 - binding parameter (1:BIGINT) <- [21]
+2026-11-30 14:23:29.318 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:29.318 - binding parameter (1:BIGINT) <- [39]
+2026-11-30 14:23:29.321 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:29.321 - binding parameter (1:BIGINT) <- [41]
+2026-11-30 14:23:29.322 - insert into Publication (author_id,preview_text,published_at,reading_time,title,views_count) values (?,?,?,?,?,?)
+2026-11-30 14:23:29.322 - binding parameter (1:BIGINT) <- [36]
+2026-11-30 14:23:29.322 - binding parameter (2:VARCHAR) <- [Всем привет! На связи Константин Родин из «АйТи Бастион». В следующих статьях блога мы обязательно разберём, как модель MSSP упрощает эксплуатацию PAM и как контролировать работу инженеров самого провайдера. Сегодня поговорим о самом приземлённом — и, пожалуй, самом частом вопросе, который я слышу на встречах: «Допустим, с безопасностью всё понятно. А это вообще выгодно?». Короче, сегодня разговор о деньгах. Обычно этот вопрос вслух задаёт не специалист по ИБ, а финансовый директор. Назовём её Ольгой. Она не против безопасности, просто не хочет платить за неё дважды. И здесь я с ней полностью солидарен. Сразу оговорюсь: не буду утверждать, что подписка всегда дешевле. Вы же всё равно не поверите мне на слово. Задача статьи — показать, из чего складывается реальная стоимость PAM и в каких сценариях сервисная модель действительно позволяет сэкономить. Лицензия — только верхушка айсберга Когда компания считает стоимость PAM, в расчёт обычно попадает лицензия. Иногда — серверы. Реже — внедрение. И почти никогда — расходы на систему после того, как интегратор подписал акт и уехал. Хотя именно они формируют значительную часть совокупной стоимости владения (TCO): – лицензии и техническая поддержка производителя;]
+2026-11-30 14:23:29.322 - binding parameter (3:TIMESTAMP) <- [2026-11-30T13:09:47]
+2026-11-30 14:23:29.322 - binding parameter (4:INTEGER) <- [6]
+2026-11-30 14:23:29.322 - binding parameter (5:VARCHAR) <- [PAM по подписке: считаем, где модель MSSP экономит деньги, а где — нет]
+2026-11-30 14:23:29.323 - binding parameter (6:INTEGER) <- [2741]
+2026-11-30 14:23:29.324 - insert into Info (full_text_url,image_url,publication_id) values (?,?,?)
+2026-11-30 14:23:29.324 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/companies/best_pam/articles/1113972/]
+2026-11-30 14:23:29.324 - binding parameter (2:VARCHAR) <- [https://habrastorage.org/r/w1560/extt/d5/0c/25/d50c25a729e24f40fb2112043ddb36fe.png]
+2026-11-30 14:23:29.324 - binding parameter (3:BIGINT) <- [38]
+2026-11-30 14:23:29.327 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.328 - binding parameter (1:BIGINT) <- [38]
+2026-11-30 14:23:29.328 - binding parameter (2:BIGINT) <- [53]
+2026-11-30 14:23:29.328 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.328 - binding parameter (1:BIGINT) <- [38]
+2026-11-30 14:23:29.328 - binding parameter (2:BIGINT) <- [21]
+2026-11-30 14:23:29.329 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.329 - binding parameter (1:BIGINT) <- [38]
+2026-11-30 14:23:29.329 - binding parameter (2:BIGINT) <- [39]
+2026-11-30 14:23:29.329 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.329 - binding parameter (1:BIGINT) <- [38]
+2026-11-30 14:23:29.329 - binding parameter (2:BIGINT) <- [41]
+2026-11-30 14:23:29.330 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:23:29.331 - binding parameter (1:VARCHAR) <- [rinroky]
+2026-11-30 14:23:29.331 - insert into Author (followers_count,name,nickname,rating) values (?,?,?,?)
+2026-11-30 14:23:29.331 - binding parameter (1:INTEGER) <- [null]
+2026-11-30 14:23:29.332 - binding parameter (2:VARCHAR) <- [rinroky]
+2026-11-30 14:23:29.332 - binding parameter (3:VARCHAR) <- [rinroky]
+2026-11-30 14:23:29.332 - binding parameter (4:NUMERIC) <- [7.00]
+2026-11-30 14:23:29.333 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.333 - binding parameter (1:VARCHAR) <- [infosecurity]
+2026-11-30 14:23:29.334 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.334 - binding parameter (1:VARCHAR) <- [technical_writing]
+2026-11-30 14:23:29.335 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:29.335 - binding parameter (1:VARCHAR) <- [technical_writing]
+2026-11-30 14:23:29.335 - binding parameter (2:VARCHAR) <- [Подготовка технической документации]
+2026-11-30 14:23:29.336 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:23:29.336 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/companies/pt/articles/1113976/]
+2026-11-30 14:23:29.337 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:29.337 - binding parameter (1:BIGINT) <- [39]
+2026-11-30 14:23:29.340 - insert into Publication (author_id,preview_text,published_at,reading_time,title,views_count) values (?,?,?,?,?,?)
+2026-11-30 14:23:29.340 - binding parameter (1:BIGINT) <- [37]
+2026-11-30 14:23:29.340 - binding parameter (2:VARCHAR) <- [При исследовании безопасности мобильных приложений важно не только обнаружить уязвимость, но и корректно оценить её критичность. Вопрос о том, насколько серьёзен выявленный недостаток, возникает в самых разных ситуациях: в консалтинге — при защите результатов выполненных работ перед заказчиком, в багбаунти — при обосновании критичности находки, от которой зависит размер вознаграждения, а в работе команды AppSec — при планировании и приоритизации работ по устранению уязвимостей внутри компании. Для оценки критичности уязвимостей часто используют стандарт CVSS (Common Vulnerability Scoring System). С мобильными приложениями ситуация сложнее: их специфика плохо укладывается в существующие метрики, из-за чего возникают трудности с корректной оценкой некоторых сценариев атак.]
+2026-11-30 14:23:29.340 - binding parameter (3:TIMESTAMP) <- [2026-11-30T13:03:51]
+2026-11-30 14:23:29.340 - binding parameter (4:INTEGER) <- [8]
+2026-11-30 14:23:29.340 - binding parameter (5:VARCHAR) <- [MAVR: наш подход к оценке критичности уязвимостей мобильных приложений]
+2026-11-30 14:23:29.340 - binding parameter (6:INTEGER) <- [2826]
+2026-11-30 14:23:29.341 - insert into Info (full_text_url,image_url,publication_id) values (?,?,?)
+2026-11-30 14:23:29.341 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/companies/pt/articles/1113976/]
+2026-11-30 14:23:29.341 - binding parameter (2:VARCHAR) <- [https://habrastorage.org/r/w1560/extt/30/b0/0f/30b00f17954636d94fefed18227c5e1c.png]
+2026-11-30 14:23:29.341 - binding parameter (3:BIGINT) <- [39]
+2026-11-30 14:23:29.343 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.343 - binding parameter (1:BIGINT) <- [39]
+2026-11-30 14:23:29.343 - binding parameter (2:BIGINT) <- [86]
+2026-11-30 14:23:29.344 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.344 - binding parameter (1:BIGINT) <- [39]
+2026-11-30 14:23:29.344 - binding parameter (2:BIGINT) <- [39]
+2026-11-30 14:23:29.346 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:23:29.346 - binding parameter (1:VARCHAR) <- [TantorLabs]
+2026-11-30 14:23:29.347 - insert into Author (followers_count,name,nickname,rating) values (?,?,?,?)
+2026-11-30 14:23:29.347 - binding parameter (1:INTEGER) <- [34]
+2026-11-30 14:23:29.347 - binding parameter (2:VARCHAR) <- [Tantor]
+2026-11-30 14:23:29.347 - binding parameter (3:VARCHAR) <- [TantorLabs]
+2026-11-30 14:23:29.347 - binding parameter (4:NUMERIC) <- [15.70]
+2026-11-30 14:23:29.349 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.349 - binding parameter (1:VARCHAR) <- [postgresql]
+2026-11-30 14:23:29.350 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:23:29.350 - binding parameter (1:VARCHAR) <- [postgresql]
+2026-11-30 14:23:29.350 - binding parameter (2:VARCHAR) <- [PostgreSQL]
+2026-11-30 14:23:29.352 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.352 - binding parameter (1:VARCHAR) <- [db_admins]
+2026-11-30 14:23:29.354 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.354 - binding parameter (1:VARCHAR) <- [1C]
+2026-11-30 14:23:29.355 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:23:29.355 - binding parameter (1:VARCHAR) <- [sys_admin]
+2026-11-30 14:23:29.357 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:23:29.357 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/companies/tantor/articles/1113922/]
+2026-11-30 14:23:29.358 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:29.358 - binding parameter (1:BIGINT) <- [52]
+2026-11-30 14:23:29.359 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:29.359 - binding parameter (1:BIGINT) <- [8]
+2026-11-30 14:23:29.360 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:23:29.360 - binding parameter (1:BIGINT) <- [46]
+2026-11-30 14:23:29.362 - insert into Publication (author_id,preview_text,published_at,reading_time,title,views_count) values (?,?,?,?,?,?)
+2026-11-30 14:23:29.362 - binding parameter (1:BIGINT) <- [38]
+2026-11-30 14:23:29.362 - binding parameter (2:VARCHAR) <- [Релиз включает исправления уязвимостей СУБД PostgreSQL 18.7, собственные оптимизации ядра СУБД и новые возможности для повышения производительности систем на базе «1С:Предприятие». В отличие от подхода, при котором обновления безопасности выпускаются отдельно от функциональных релизов и не содержат новых возможностей, «Тантор Лабс» объединила в Tantor Postgres 18.7 и устранение уязвимостей, и развитие функциональности СУБД.]
+2026-11-30 14:23:29.362 - binding parameter (3:TIMESTAMP) <- [2026-11-30T12:55:04]
+2026-11-30 14:23:29.362 - binding parameter (4:INTEGER) <- [3]
+2026-11-30 14:23:29.362 - binding parameter (5:VARCHAR) <- [Tantor Postgres 18.7 – устранение уязвимостей, новые оптимизации ядра и возможности для систем 1С]
+2026-11-30 14:23:29.362 - binding parameter (6:INTEGER) <- [3423]
+2026-11-30 14:23:29.363 - insert into Info (full_text_url,image_url,publication_id) values (?,?,?)
+2026-11-30 14:23:29.363 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/companies/tantor/articles/1113922/]
+2026-11-30 14:23:29.363 - binding parameter (2:VARCHAR) <- [https://habrastorage.org/r/w1560/extt/83/64/82/836482587e86a6f9de73da8fbad57994.png]
+2026-11-30 14:23:29.363 - binding parameter (3:BIGINT) <- [40]
+2026-11-30 14:23:29.365 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.365 - binding parameter (1:BIGINT) <- [40]
+2026-11-30 14:23:29.365 - binding parameter (2:BIGINT) <- [52]
+2026-11-30 14:23:29.366 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.366 - binding parameter (1:BIGINT) <- [40]
+2026-11-30 14:23:29.366 - binding parameter (2:BIGINT) <- [8]
+2026-11-30 14:23:29.366 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.366 - binding parameter (1:BIGINT) <- [40]
+2026-11-30 14:23:29.366 - binding parameter (2:BIGINT) <- [46]
+2026-11-30 14:23:29.367 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:23:29.367 - binding parameter (1:BIGINT) <- [40]
+2026-11-30 14:23:29.367 - binding parameter (2:BIGINT) <- [87]
+2026-11-30 14:35:26.053 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:35:26.053 - binding parameter (1:VARCHAR) <- [SpaceVM]
+2026-11-30 14:35:26.057 - insert into Author (followers_count,name,nickname,rating) values (?,?,?,?)
+2026-11-30 14:35:26.058 - binding parameter (1:INTEGER) <- [9]
+2026-11-30 14:35:26.058 - binding parameter (2:VARCHAR) <- [Экосистема виртуализации Space]
+2026-11-30 14:35:26.058 - binding parameter (3:VARCHAR) <- [SpaceVM]
+2026-11-30 14:35:26.058 - binding parameter (4:NUMERIC) <- [11.00]
+2026-11-30 14:35:26.062 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.063 - binding parameter (1:VARCHAR) <- [sys_admin]
+2026-11-30 14:35:26.066 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.067 - binding parameter (1:VARCHAR) <- [s_admin]
+2026-11-30 14:35:26.069 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.069 - binding parameter (1:VARCHAR) <- [it-infrastructure]
+2026-11-30 14:35:26.071 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.071 - binding parameter (1:VARCHAR) <- [virtualization]
+2026-11-30 14:35:26.073 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:35:26.073 - binding parameter (1:VARCHAR) <- [virtualization]
+2026-11-30 14:35:26.073 - binding parameter (2:VARCHAR) <- [Виртуализация]
+2026-11-30 14:35:26.076 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:35:26.076 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/companies/spacevm/articles/1105588/]
+2026-11-30 14:35:26.077 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:35:26.077 - binding parameter (1:BIGINT) <- [51]
+2026-11-30 14:35:26.084 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:35:26.085 - binding parameter (1:BIGINT) <- [52]
+2026-11-30 14:35:26.087 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:35:26.088 - binding parameter (1:BIGINT) <- [41]
+2026-11-30 14:35:26.106 - insert into Publication (author_id,preview_text,published_at,reading_time,title,views_count) values (?,?,?,?,?,?)
+2026-11-30 14:35:26.107 - binding parameter (1:BIGINT) <- [39]
+2026-11-30 14:35:26.107 - binding parameter (2:VARCHAR) <- [Чтобы не устанавливать и не настраивать ОС на каждой новой ВМ вручную, достаточно один раз подготовить шаблон и разворачивать из него копии. В статье рассказываем, как создать шаблон в SpaceVM, чем независимые копии отличаются от тонких клонов, как подготовить шаблон с помощью Sysprep и virt-sysprep и как перенести его в другую инсталляцию.]
+2026-11-30 14:35:26.107 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:26:46]
+2026-11-30 14:35:26.107 - binding parameter (4:INTEGER) <- [4]
+2026-11-30 14:35:26.107 - binding parameter (5:VARCHAR) <- [Работа с шаблонами ВМ]
+2026-11-30 14:35:26.107 - binding parameter (6:INTEGER) <- [55]
+2026-11-30 14:35:26.109 - insert into Info (full_text_url,image_url,publication_id) values (?,?,?)
+2026-11-30 14:35:26.110 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/companies/spacevm/articles/1105588/]
+2026-11-30 14:35:26.110 - binding parameter (2:VARCHAR) <- [https://habrastorage.org/r/w1560/extt/8e/fd/18/8efd1840f4be783583eff88fbbdb3e65.png]
+2026-11-30 14:35:26.110 - binding parameter (3:BIGINT) <- [41]
+2026-11-30 14:35:26.112 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:35:26.112 - binding parameter (1:BIGINT) <- [41]
+2026-11-30 14:35:26.113 - binding parameter (2:BIGINT) <- [51]
+2026-11-30 14:35:26.114 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:35:26.114 - binding parameter (1:BIGINT) <- [41]
+2026-11-30 14:35:26.114 - binding parameter (2:BIGINT) <- [52]
+2026-11-30 14:35:26.114 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:35:26.114 - binding parameter (1:BIGINT) <- [41]
+2026-11-30 14:35:26.114 - binding parameter (2:BIGINT) <- [88]
+2026-11-30 14:35:26.116 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:35:26.116 - binding parameter (1:BIGINT) <- [41]
+2026-11-30 14:35:26.116 - binding parameter (2:BIGINT) <- [41]
+2026-11-30 14:35:26.118 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:35:26.118 - binding parameter (1:VARCHAR) <- [ph_piter]
+2026-11-30 14:35:26.119 - insert into Author (followers_count,name,nickname,rating) values (?,?,?,?)
+2026-11-30 14:35:26.120 - binding parameter (1:INTEGER) <- [1375]
+2026-11-30 14:35:26.120 - binding parameter (2:VARCHAR) <- [ph_piter]
+2026-11-30 14:35:26.120 - binding parameter (3:VARCHAR) <- [ph_piter]
+2026-11-30 14:35:26.120 - binding parameter (4:NUMERIC) <- [95.00]
+2026-11-30 14:35:26.121 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.122 - binding parameter (1:VARCHAR) <- [lib]
+2026-11-30 14:35:26.122 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:35:26.122 - binding parameter (1:VARCHAR) <- [lib]
+2026-11-30 14:35:26.122 - binding parameter (2:VARCHAR) <- [Профессиональная литература]
+2026-11-30 14:35:26.124 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.124 - binding parameter (1:VARCHAR) <- [artificial_intelligence]
+2026-11-30 14:35:26.126 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.126 - binding parameter (1:VARCHAR) <- [machine_learning]
+2026-11-30 14:35:26.127 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.127 - binding parameter (1:VARCHAR) <- [programming]
+2026-11-30 14:35:26.129 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:35:26.129 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/companies/piter/articles/1113344/]
+2026-11-30 14:35:26.129 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:35:26.129 - binding parameter (1:BIGINT) <- [45]
+2026-11-30 14:35:26.131 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:35:26.131 - binding parameter (1:BIGINT) <- [27]
+2026-11-30 14:35:26.133 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:35:26.133 - binding parameter (1:BIGINT) <- [1]
+2026-11-30 14:35:26.137 - insert into Publication (author_id,preview_text,published_at,reading_time,title,views_count) values (?,?,?,?,?,?)
+2026-11-30 14:35:26.137 - binding parameter (1:BIGINT) <- [40]
+2026-11-30 14:35:26.137 - binding parameter (2:VARCHAR) <- [Привет, Хаброжители! ИИ-агент уже умеет выполнять задачи, но как сделать его работу предсказуемой? LLM отвечает на запросы, но как снизить задержки и стоимость инференса, когда нагрузка растет? А как сделать так, чтобы контент компании находили не только поисковики, но и ChatGPT, Perplexity и другие ИИ-системы?]
+2026-11-30 14:35:26.137 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:25:33]
+2026-11-30 14:35:26.137 - binding parameter (4:INTEGER) <- [3]
+2026-11-30 14:35:26.137 - binding parameter (5:VARCHAR) <- [ИИ-агенты, SEO, GEO, AEO, LLM и инференс – новые книги в предзаказе]
+2026-11-30 14:35:26.137 - binding parameter (6:INTEGER) <- [7]
+2026-11-30 14:35:26.138 - insert into Info (full_text_url,image_url,publication_id) values (?,?,?)
+2026-11-30 14:35:26.139 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/companies/piter/articles/1113344/]
+2026-11-30 14:35:26.139 - binding parameter (2:VARCHAR) <- [https://habrastorage.org/r/w1560/extt/19/77/1b/19771b493ed6077763a51b5e89d3b6f5.png]
+2026-11-30 14:35:26.139 - binding parameter (3:BIGINT) <- [42]
+2026-11-30 14:35:26.141 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:35:26.141 - binding parameter (1:BIGINT) <- [42]
+2026-11-30 14:35:26.141 - binding parameter (2:BIGINT) <- [89]
+2026-11-30 14:35:26.142 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:35:26.142 - binding parameter (1:BIGINT) <- [42]
+2026-11-30 14:35:26.142 - binding parameter (2:BIGINT) <- [45]
+2026-11-30 14:35:26.143 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:35:26.143 - binding parameter (1:BIGINT) <- [42]
+2026-11-30 14:35:26.143 - binding parameter (2:BIGINT) <- [27]
+2026-11-30 14:35:26.143 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:35:26.144 - binding parameter (1:BIGINT) <- [42]
+2026-11-30 14:35:26.144 - binding parameter (2:BIGINT) <- [1]
+2026-11-30 14:35:26.145 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:35:26.146 - binding parameter (1:VARCHAR) <- [vadimpianof]
+2026-11-30 14:35:26.147 - insert into Author (followers_count,name,nickname,rating) values (?,?,?,?)
+2026-11-30 14:35:26.147 - binding parameter (1:INTEGER) <- [null]
+2026-11-30 14:35:26.147 - binding parameter (2:VARCHAR) <- [Вадим Пьянов]
+2026-11-30 14:35:26.147 - binding parameter (3:VARCHAR) <- [vadimpianof]
+2026-11-30 14:35:26.147 - binding parameter (4:NUMERIC) <- [-1.00]
+2026-11-30 14:35:26.149 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.149 - binding parameter (1:VARCHAR) <- [agile]
+2026-11-30 14:35:26.150 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:35:26.150 - binding parameter (1:VARCHAR) <- [agile]
+2026-11-30 14:35:26.150 - binding parameter (2:VARCHAR) <- [Agile]
+2026-11-30 14:35:26.152 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.152 - binding parameter (1:VARCHAR) <- [bigdata]
+2026-11-30 14:35:26.153 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:35:26.153 - binding parameter (1:VARCHAR) <- [bigdata]
+2026-11-30 14:35:26.153 - binding parameter (2:VARCHAR) <- [Big Data]
+2026-11-30 14:35:26.154 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.154 - binding parameter (1:VARCHAR) <- [futurenow]
+2026-11-30 14:35:26.155 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.156 - binding parameter (1:VARCHAR) <- [artificial_intelligence]
+2026-11-30 14:35:26.157 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.157 - binding parameter (1:VARCHAR) <- [it_monetization]
+2026-11-30 14:35:26.158 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:35:26.158 - binding parameter (1:VARCHAR) <- [it_monetization]
+2026-11-30 14:35:26.158 - binding parameter (2:VARCHAR) <- [Монетизация IT-систем]
+2026-11-30 14:35:26.159 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:35:26.159 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114018/]
+2026-11-30 14:35:26.160 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:35:26.160 - binding parameter (1:BIGINT) <- [29]
+2026-11-30 14:35:26.161 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:35:26.161 - binding parameter (1:BIGINT) <- [1]
+2026-11-30 14:35:26.168 - insert into Publication (author_id,preview_text,published_at,reading_time,title,views_count) values (?,?,?,?,?,?)
+2026-11-30 14:35:26.168 - binding parameter (1:BIGINT) <- [41]
+2026-11-30 14:35:26.168 - binding parameter (2:VARCHAR) <- [ПРИЛЮДИЯ Человеческая история — это история приспособления. Мы никогда не были хозяевами мира, в котором живем. Стихии, климат и катастрофы всегда могли перечеркнуть всё, что человек строил десятилетиями. Мы научились выживать не потому, что могли контролировать окружающий мир, а потому, что умели подстраиваться под него, находить новые способы существования и каждый раз заново выстраивать свою жизнь. Но у перемен всегда был масштаб, к которому человек успевал привыкнуть. Мир мог меняться, рушиться и перестраиваться, однако зачастую эти процессы растягивались на поколения. Человек рождался в одной реальности, жил в ней и уходил, оставляя следующему поколению уже немного другой мир. Технологический прогресс изменил не только мир вокруг нас — он изменил саму скорость, с которой этот мир способен становиться другим. Ещё наши бабушки и дедушки могли устроиться на предприятие, проработать там десятки лет, выйти на пенсию и быть уверенными в завтрашнем дне. Не обязательно богатом, не обязательно комфортном по современным меркам, но понятном и предсказуемом. Работа была, зарплата была, хлеб на столе был. Мир не требовал каждый год переучиваться, менять профессию, осваивать новую индустрию или искать себя заново.]
+2026-11-30 14:35:26.168 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:24:01]
+2026-11-30 14:35:26.168 - binding parameter (4:INTEGER) <- [7]
+2026-11-30 14:35:26.168 - binding parameter (5:VARCHAR) <- [Жизнь после IT, или конец 2026 года]
+2026-11-30 14:35:26.168 - binding parameter (6:INTEGER) <- [59]
+2026-11-30 14:35:26.169 - insert into comments (author_name,publication_id,published_at,text) values (?,?,?,?)
+2026-11-30 14:35:26.169 - binding parameter (1:VARCHAR) <- [Maxroy]
+2026-11-30 14:35:26.169 - binding parameter (2:BIGINT) <- [43]
+2026-11-30 14:35:26.169 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:27:29]
+2026-11-30 14:35:26.169 - binding parameter (4:VARCHAR) <- [Слово "прелюдия" пишется через "е".]
+2026-11-30 14:35:26.170 - insert into Info (full_text_url,image_url,publication_id) values (?,?,?)
+2026-11-30 14:35:26.171 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114018/]
+2026-11-30 14:35:26.171 - binding parameter (2:VARCHAR) <- [https://habrastorage.org/r/w1560/extt/48/ec/d2/48ecd27f79138b1476fc644e0a39756f.png]
+2026-11-30 14:35:26.171 - binding parameter (3:BIGINT) <- [43]
+2026-11-30 14:35:26.172 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:35:26.173 - binding parameter (1:BIGINT) <- [43]
+2026-11-30 14:35:26.173 - binding parameter (2:BIGINT) <- [90]
+2026-11-30 14:35:26.173 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:35:26.173 - binding parameter (1:BIGINT) <- [43]
+2026-11-30 14:35:26.173 - binding parameter (2:BIGINT) <- [29]
+2026-11-30 14:35:26.174 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:35:26.174 - binding parameter (1:BIGINT) <- [43]
+2026-11-30 14:35:26.174 - binding parameter (2:BIGINT) <- [92]
+2026-11-30 14:35:26.174 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:35:26.174 - binding parameter (1:BIGINT) <- [43]
+2026-11-30 14:35:26.174 - binding parameter (2:BIGINT) <- [1]
+2026-11-30 14:35:26.175 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:35:26.175 - binding parameter (1:BIGINT) <- [43]
+2026-11-30 14:35:26.175 - binding parameter (2:BIGINT) <- [91]
+2026-11-30 14:35:26.177 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:35:26.177 - binding parameter (1:VARCHAR) <- [Innesiya]
+2026-11-30 14:35:26.178 - insert into Author (followers_count,name,nickname,rating) values (?,?,?,?)
+2026-11-30 14:35:26.178 - binding parameter (1:INTEGER) <- [null]
+2026-11-30 14:35:26.178 - binding parameter (2:VARCHAR) <- [Innesiya]
+2026-11-30 14:35:26.178 - binding parameter (3:VARCHAR) <- [Innesiya]
+2026-11-30 14:35:26.178 - binding parameter (4:NUMERIC) <- [null]
+2026-11-30 14:35:26.179 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.179 - binding parameter (1:VARCHAR) <- [soft]
+2026-11-30 14:35:26.180 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.180 - binding parameter (1:VARCHAR) <- [asterisk]
+2026-11-30 14:35:26.181 - insert into Category (slug,title) values (?,?)
+2026-11-30 14:35:26.181 - binding parameter (1:VARCHAR) <- [asterisk]
+2026-11-30 14:35:26.181 - binding parameter (2:VARCHAR) <- [Asterisk]
+2026-11-30 14:35:26.183 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.183 - binding parameter (1:VARCHAR) <- [artificial_intelligence]
+2026-11-30 14:35:26.184 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:35:26.184 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114032/]
+2026-11-30 14:35:26.185 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:35:26.185 - binding parameter (1:BIGINT) <- [50]
+2026-11-30 14:35:26.186 - select p1_0.category_id,p1_1.id,p1_1.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_1.preview_text,p1_1.published_at,p1_1.reading_time,p1_1.title,p1_1.views_count from publication_categories p1_0 join Publication p1_1 on p1_1.id=p1_0.publication_id left join Info i1_0 on p1_1.id=i1_0.publication_id where p1_0.category_id=?
+2026-11-30 14:35:26.186 - binding parameter (1:BIGINT) <- [1]
+2026-11-30 14:35:26.191 - insert into Publication (author_id,preview_text,published_at,reading_time,title,views_count) values (?,?,?,?,?,?)
+2026-11-30 14:35:26.191 - binding parameter (1:BIGINT) <- [42]
+2026-11-30 14:35:26.191 - binding parameter (2:VARCHAR) <- [Да потому что звонок, стенограмма и подсказки должны быть в одном окне Операторам контакт-центра теперь приходится конкурировать с ИИ-агентами (их мы тоже умеем готовить, но это другая история), и без стенограммы и подсказок прямо во время звонка человеку за ними не угнаться. У Cisco и Avaya такие возможности есть в составе их платформ контакт-центра. Но в 2022 году оба вендора ушли из России. Наша телефония построена на Asterisk, и подходящего клиента оператора для неё мы не нашли. Операторы переключались между софтфоном, CRM и базой знаний и придумывали свои обходные пути, пока клиент ждал на линии. Телефония работала во вкладке браузера, и среди десятка других вкладок она терялась — некоторые держали отдельный браузер только под звонки. В общем, мыши плакали, кололись, но продолжали есть кактус. Тогда мы решили написать свой клиент. Так в «Открытой Линии» появился Импульс — десктопное приложение для операторов контакт-центра. В одном окне доступны телефония, стенограмма, суфлёр и карточка звонка — форма с данными обращения. По тексту разговора суфлёр даёт подсказки, а поля карточки заполняются сами. Оператор проверяет результат и отправляет карточку в систему проекта.]
+2026-11-30 14:35:26.191 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:21:34]
+2026-11-30 14:35:26.191 - binding parameter (4:INTEGER) <- [4]
+2026-11-30 14:35:26.191 - binding parameter (5:VARCHAR) <- [Хочешь сделать хорошо — напиши сам: зачем мы разработали Импульс]
+2026-11-30 14:35:26.191 - binding parameter (6:INTEGER) <- [195]
+2026-11-30 14:35:26.192 - insert into Info (full_text_url,image_url,publication_id) values (?,?,?)
+2026-11-30 14:35:26.192 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114032/]
+2026-11-30 14:35:26.192 - binding parameter (2:VARCHAR) <- [null]
+2026-11-30 14:35:26.192 - binding parameter (3:BIGINT) <- [44]
+2026-11-30 14:35:26.194 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:35:26.194 - binding parameter (1:BIGINT) <- [44]
+2026-11-30 14:35:26.194 - binding parameter (2:BIGINT) <- [50]
+2026-11-30 14:35:26.195 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:35:26.195 - binding parameter (1:BIGINT) <- [44]
+2026-11-30 14:35:26.195 - binding parameter (2:BIGINT) <- [1]
+2026-11-30 14:35:26.195 - insert into publication_categories (publication_id,category_id) values (?,?)
+2026-11-30 14:35:26.195 - binding parameter (1:BIGINT) <- [44]
+2026-11-30 14:35:26.195 - binding parameter (2:BIGINT) <- [93]
+2026-11-30 14:35:26.197 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:35:26.197 - binding parameter (1:VARCHAR) <- [michaael]
+2026-11-30 14:35:26.199 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.199 - binding parameter (1:VARCHAR) <- [open_source]
+2026-11-30 14:35:26.200 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.200 - binding parameter (1:VARCHAR) <- [artificial_intelligence]
+2026-11-30 14:35:26.201 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.201 - binding parameter (1:VARCHAR) <- [internet_of_things]
+2026-11-30 14:35:26.203 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.203 - binding parameter (1:VARCHAR) <- [scada]
+2026-11-30 14:35:26.204 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.204 - binding parameter (1:VARCHAR) <- [soft]
+2026-11-30 14:35:26.205 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:35:26.205 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114030/]
+2026-11-30 14:35:26.206 - select c1_0.publication_id,c1_1.id,c1_1.slug,c1_1.title from publication_categories c1_0 join Category c1_1 on c1_1.id=c1_0.category_id where c1_0.publication_id=?
+2026-11-30 14:35:26.207 - binding parameter (1:BIGINT) <- [21]
+2026-11-30 14:35:26.208 - select c1_0.publication_id,c1_0.id,c1_0.author_name,c1_0.published_at,c1_0.text from comments c1_0 where c1_0.publication_id=?
+2026-11-30 14:35:26.208 - binding parameter (1:BIGINT) <- [21]
+2026-11-30 14:35:26.211 - update Author set followers_count=?,name=?,nickname=?,rating=? where id=?
+2026-11-30 14:35:26.211 - binding parameter (1:INTEGER) <- [null]
+2026-11-30 14:35:26.211 - binding parameter (2:VARCHAR) <- [Михаил]
+2026-11-30 14:35:26.211 - binding parameter (3:VARCHAR) <- [michaael]
+2026-11-30 14:35:26.211 - binding parameter (4:NUMERIC) <- [6.00]
+2026-11-30 14:35:26.211 - binding parameter (5:BIGINT) <- [21]
+2026-11-30 14:35:26.212 - update Publication set author_id=?,preview_text=?,published_at=?,reading_time=?,title=?,views_count=? where id=?
+2026-11-30 14:35:26.212 - binding parameter (1:BIGINT) <- [21]
+2026-11-30 14:35:26.212 - binding parameter (2:VARCHAR) <- [Сразу скажу: наша платформа ISPF (IoT Solutions Platform Framework) не заменит все программы для IoT, MES, ERP на свете, и доказывать это я не собираюсь. Платформа - это всего лишь основа, на которой собирают системы для производства. Оборудование подключают к сети, оператор видит на экране, что происходит, система поднимает тревогу при аварии, хранит историю и ведёт учёт. Бизнес процессы идут так, как задумано. Всё это в одной программе, на своём сервере. Код открыт и его может посмотреть любой. Меня зовут Свиридов Михаил, я руковожу компанией «ИОТ Решения» из Твери. Около десяти лет мы делали проекты на чужих платформах. Расскажу, почему в какой-то момент решили сделать свою, как это было и что получилось. Получилось пока не всё.]
+2026-11-30 14:35:26.212 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:19:42]
+2026-11-30 14:35:26.212 - binding parameter (4:INTEGER) <- [5]
+2026-11-30 14:35:26.212 - binding parameter (5:VARCHAR) <- [Десять лет на чужих платформах: зачем мы сделали свою и что из этого вышло]
+2026-11-30 14:35:26.212 - binding parameter (6:INTEGER) <- [541]
+2026-11-30 14:35:26.212 - binding parameter (7:BIGINT) <- [21]
+2026-11-30 14:35:26.217 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:35:26.217 - binding parameter (1:VARCHAR) <- [masasibata]
+2026-11-30 14:35:26.218 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.219 - binding parameter (1:VARCHAR) <- [infosecurity]
+2026-11-30 14:35:26.220 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.220 - binding parameter (1:VARCHAR) <- [s_admin]
+2026-11-30 14:35:26.221 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.221 - binding parameter (1:VARCHAR) <- [sys_admin]
+2026-11-30 14:35:26.222 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.222 - binding parameter (1:VARCHAR) <- [network_technologies]
+2026-11-30 14:35:26.223 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.223 - binding parameter (1:VARCHAR) <- [hosting]
+2026-11-30 14:35:26.224 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:35:26.224 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114028/]
+2026-11-30 14:35:26.225 - select c1_0.publication_id,c1_1.id,c1_1.slug,c1_1.title from publication_categories c1_0 join Category c1_1 on c1_1.id=c1_0.category_id where c1_0.publication_id=?
+2026-11-30 14:35:26.226 - binding parameter (1:BIGINT) <- [22]
+2026-11-30 14:35:26.226 - select c1_0.publication_id,c1_0.id,c1_0.author_name,c1_0.published_at,c1_0.text from comments c1_0 where c1_0.publication_id=?
+2026-11-30 14:35:26.227 - binding parameter (1:BIGINT) <- [22]
+2026-11-30 14:35:26.228 - update Publication set author_id=?,preview_text=?,published_at=?,reading_time=?,title=?,views_count=? where id=?
+2026-11-30 14:35:26.228 - binding parameter (1:BIGINT) <- [22]
+2026-11-30 14:35:26.228 - binding parameter (2:VARCHAR) <- [8 сентября в поддержку написал клиент: «Вчера мы установили ваш антибот, однако доля роботного трафика по прежнему высокая… более 20%». К письму был приложен скриншот Метрики. Я делаю BotHunt, сервис защиты сайтов от ботов. Он стоит перед сайтом как обратный прокси: домен смотрит на наши узлы, мы проверяем запрос и только потом передаём его серверу клиента. Письма вроде этого приходят после подключения регулярно, и почти всегда причина одна. Защита работает, а боты в неё просто не заходят. Я проверил DNS у сайтов наших клиентов: почти у каждого пятого адрес сервера до сих пор виден через поддомен. Под катом: откуда боты берут адрес, как увидеть обход в Метрике и как закрыть сервер.]
+2026-11-30 14:35:26.228 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:16:31]
+2026-11-30 14:35:26.228 - binding parameter (4:INTEGER) <- [7]
+2026-11-30 14:35:26.228 - binding parameter (5:VARCHAR) <- [Ваш сайт за защитой, а его настоящий IP знает весь интернет]
+2026-11-30 14:35:26.228 - binding parameter (6:INTEGER) <- [536]
+2026-11-30 14:35:26.228 - binding parameter (7:BIGINT) <- [22]
+2026-11-30 14:35:26.230 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:35:26.230 - binding parameter (1:VARCHAR) <- [ai_bro]
+2026-11-30 14:35:26.232 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.232 - binding parameter (1:VARCHAR) <- [maths]
+2026-11-30 14:35:26.233 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:35:26.233 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/companies/speshu_ai/articles/1114022/]
+2026-11-30 14:35:26.234 - select c1_0.publication_id,c1_1.id,c1_1.slug,c1_1.title from publication_categories c1_0 join Category c1_1 on c1_1.id=c1_0.category_id where c1_0.publication_id=?
+2026-11-30 14:35:26.234 - binding parameter (1:BIGINT) <- [23]
+2026-11-30 14:35:26.235 - select c1_0.publication_id,c1_0.id,c1_0.author_name,c1_0.published_at,c1_0.text from comments c1_0 where c1_0.publication_id=?
+2026-11-30 14:35:26.235 - binding parameter (1:BIGINT) <- [23]
+2026-11-30 14:35:26.236 - insert into comments (author_name,publication_id,published_at,text) values (?,?,?,?)
+2026-11-30 14:35:26.236 - binding parameter (1:VARCHAR) <- [Vytian]
+2026-11-30 14:35:26.237 - binding parameter (2:BIGINT) <- [23]
+2026-11-30 14:35:26.237 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:16:11]
+2026-11-30 14:35:26.237 - binding parameter (4:VARCHAR) <- [Да это все фигня. Вот прошлонедельные слухи про p=bqp и вроде бы следующее из него p=np -- вот это было бы жестко. Но вроде пока подзаглохло. Хотя, может, просто кого надо нахлобучили, и надо понимать это как завязку истории с атомной бомбой.]
+2026-11-30 14:35:26.238 - insert into comments (author_name,publication_id,published_at,text) values (?,?,?,?)
+2026-11-30 14:35:26.238 - binding parameter (1:VARCHAR) <- [predpremi]
+2026-11-30 14:35:26.238 - binding parameter (2:BIGINT) <- [23]
+2026-11-30 14:35:26.238 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:19:25]
+2026-11-30 14:35:26.238 - binding parameter (4:VARCHAR) <- [Прочитал про Гипотезу Римана и эти 17 миллионов строк кода от Claude, и, честно говоря, потерял нить где-то на дзета-функциях. Все эти "нетривиальные нули" на "вертикальной прямой в комплексной плоскости" звучат крайне абстрактно для меня. Я понимаю, что это фундаментальная математика, но так и не уловил, в чем реальная, практическая ценность этого доказательства. Для чего это нужно в прикладном смысле и как это может повлиять на что-то за пределами чисто академических исследований?]
+2026-11-30 14:35:26.242 - update Publication set author_id=?,preview_text=?,published_at=?,reading_time=?,title=?,views_count=? where id=?
+2026-11-30 14:35:26.242 - binding parameter (1:BIGINT) <- [23]
+2026-11-30 14:35:26.242 - binding parameter (2:VARCHAR) <- [Исследователь Anthropic Левент Альпёге опубликовал доказательство гипотезы Римана, над которым около шести недель работал вместе с Claude. На следующий день специалисты по системе Lean подтвердили: код доказывает именно то утверждение, которое сформулировали математики, и проходит несколько независимых проверок. Но у доказательства оказалась необычная форма: 17 млн строк кода и всего четыре страницы авторских пояснений. Проверить логическую цепочку удалось за сутки. Чтобы понять, какие идеи позволили решить задачу, поставленную 167 лет назад, понадобились совсем другие инструменты. Что именно проверили за сутки Гипотеза Римана связана с тем, насколько точно можно предсказать количество простых чисел до заданной границы. Сама формулировка говорит о другом математическом объекте — дзета-функции Римана. Гипотеза утверждает, что все её нетривиальные нули лежат на одной вертикальной прямой в комплексной плоскости: их действительная часть равна ½. Именно расположение этих нулей определяет, насколько число простых може]
+2026-11-30 14:35:26.242 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:10:43]
+2026-11-30 14:35:26.242 - binding parameter (4:INTEGER) <- [3]
+2026-11-30 14:35:26.242 - binding parameter (5:VARCHAR) <- [Гипотеза Римана: доказательство в 17 млн строк от Anthropic]
+2026-11-30 14:35:26.242 - binding parameter (6:INTEGER) <- [831]
+2026-11-30 14:35:26.242 - binding parameter (7:BIGINT) <- [23]
+2026-11-30 14:35:26.244 - delete from comments where id=?
+2026-11-30 14:35:26.245 - binding parameter (1:BIGINT) <- [14]
+2026-11-30 14:35:26.248 - delete from comments where id=?
+2026-11-30 14:35:26.249 - binding parameter (1:BIGINT) <- [15]
+2026-11-30 14:35:26.250 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:35:26.250 - binding parameter (1:VARCHAR) <- [LechimAI]
+2026-11-30 14:35:26.252 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.252 - binding parameter (1:VARCHAR) <- [machine_learning]
+2026-11-30 14:35:26.253 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.253 - binding parameter (1:VARCHAR) <- [artificial_intelligence]
+2026-11-30 14:35:26.255 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.255 - binding parameter (1:VARCHAR) <- [python]
+2026-11-30 14:35:26.256 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.256 - binding parameter (1:VARCHAR) <- [hi]
+2026-11-30 14:35:26.257 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:35:26.257 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/companies/3opinion/articles/1113900/]
+2026-11-30 14:35:26.258 - select c1_0.publication_id,c1_1.id,c1_1.slug,c1_1.title from publication_categories c1_0 join Category c1_1 on c1_1.id=c1_0.category_id where c1_0.publication_id=?
+2026-11-30 14:35:26.259 - binding parameter (1:BIGINT) <- [24]
+2026-11-30 14:35:26.260 - select c1_0.publication_id,c1_0.id,c1_0.author_name,c1_0.published_at,c1_0.text from comments c1_0 where c1_0.publication_id=?
+2026-11-30 14:35:26.260 - binding parameter (1:BIGINT) <- [24]
+2026-11-30 14:35:26.261 - update Author set followers_count=?,name=?,nickname=?,rating=? where id=?
+2026-11-30 14:35:26.261 - binding parameter (1:INTEGER) <- [2]
+2026-11-30 14:35:26.261 - binding parameter (2:VARCHAR) <- [Илья Налетов]
+2026-11-30 14:35:26.261 - binding parameter (3:VARCHAR) <- [LechimAI]
+2026-11-30 14:35:26.261 - binding parameter (4:NUMERIC) <- [11.50]
+2026-11-30 14:35:26.261 - binding parameter (5:BIGINT) <- [24]
+2026-11-30 14:35:26.263 - update Publication set author_id=?,preview_text=?,published_at=?,reading_time=?,title=?,views_count=? where id=?
+2026-11-30 14:35:26.263 - binding parameter (1:BIGINT) <- [24]
+2026-11-30 14:35:26.263 - binding parameter (2:VARCHAR) <- [Привет, Хабр! На связи ТМ. ТЕХ — техническая команда компании «Платформа Третье Мнение». Здесь рассказываем о технической стороне разработки медицинского ИИ. В первой части — «Как мы масштабировали обработку медицинских изображений с помощью Ray» — мы рассказали, зачем нашей ML-команде понадобился Ray и как собрать на нем распределенное приложение из обычных Python-функций. Теперь обещанное продолжение: разберем, с чем столкнулись уже при работе с Ray Serve, — потребление памяти, ray::IDLE, Object Store и передачу крупных объектов между deployment'ами.]
+2026-11-30 14:35:26.263 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:07:55]
+2026-11-30 14:35:26.263 - binding parameter (4:INTEGER) <- [9]
+2026-11-30 14:35:26.263 - binding parameter (5:VARCHAR) <- [Большая сила — большая ответственность: чему нас научил Ray Serve. Часть 2]
+2026-11-30 14:35:26.263 - binding parameter (6:INTEGER) <- [944]
+2026-11-30 14:35:26.263 - binding parameter (7:BIGINT) <- [24]
+2026-11-30 14:35:26.265 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:35:26.265 - binding parameter (1:VARCHAR) <- [maybe_elf]
+2026-11-30 14:35:26.266 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.266 - binding parameter (1:VARCHAR) <- [videocards]
+2026-11-30 14:35:26.267 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.267 - binding parameter (1:VARCHAR) <- [storages]
+2026-11-30 14:35:26.268 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.268 - binding parameter (1:VARCHAR) <- [hardware]
+2026-11-30 14:35:26.269 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.270 - binding parameter (1:VARCHAR) <- [soft]
+2026-11-30 14:35:26.271 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.271 - binding parameter (1:VARCHAR) <- [games]
+2026-11-30 14:35:26.272 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:35:26.272 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114014/]
+2026-11-30 14:35:26.273 - select c1_0.publication_id,c1_1.id,c1_1.slug,c1_1.title from publication_categories c1_0 join Category c1_1 on c1_1.id=c1_0.category_id where c1_0.publication_id=?
+2026-11-30 14:35:26.273 - binding parameter (1:BIGINT) <- [25]
+2026-11-30 14:35:26.274 - select c1_0.publication_id,c1_0.id,c1_0.author_name,c1_0.published_at,c1_0.text from comments c1_0 where c1_0.publication_id=?
+2026-11-30 14:35:26.274 - binding parameter (1:BIGINT) <- [25]
+2026-11-30 14:35:26.275 - update Publication set author_id=?,preview_text=?,published_at=?,reading_time=?,title=?,views_count=? where id=?
+2026-11-30 14:35:26.275 - binding parameter (1:BIGINT) <- [25]
+2026-11-30 14:35:26.275 - binding parameter (2:VARCHAR) <- [Один из владельцев игрового ноутбука с драйверами Nvidia Game Ready выяснил, что процесс NVContainer записал около 27 ТБ данных на совершенно новый 2-терабайтный NVMe‑накопитель Micron всего за несколько месяцев использования. За это время ресурс накопителя сократился до 97%.]
+2026-11-30 14:35:26.276 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:07:36]
+2026-11-30 14:35:26.276 - binding parameter (4:INTEGER) <- [2]
+2026-11-30 14:35:26.276 - binding parameter (5:VARCHAR) <- [Из‑за бага в драйвере Nvidia у пользователя записалось 27 ТБ на SSD за пять месяцев]
+2026-11-30 14:35:26.276 - binding parameter (6:INTEGER) <- [1015]
+2026-11-30 14:35:26.276 - binding parameter (7:BIGINT) <- [25]
+2026-11-30 14:35:26.278 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:35:26.279 - binding parameter (1:VARCHAR) <- [ihar76]
+2026-11-30 14:35:26.280 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.280 - binding parameter (1:VARCHAR) <- [go]
+2026-11-30 14:35:26.282 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.282 - binding parameter (1:VARCHAR) <- [analysis_design]
+2026-11-30 14:35:26.283 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.283 - binding parameter (1:VARCHAR) <- [network_technologies]
+2026-11-30 14:35:26.285 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.285 - binding parameter (1:VARCHAR) <- [pm]
+2026-11-30 14:35:26.286 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:35:26.286 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114020/]
+2026-11-30 14:35:26.287 - select c1_0.publication_id,c1_1.id,c1_1.slug,c1_1.title from publication_categories c1_0 join Category c1_1 on c1_1.id=c1_0.category_id where c1_0.publication_id=?
+2026-11-30 14:35:26.287 - binding parameter (1:BIGINT) <- [26]
+2026-11-30 14:35:26.288 - select c1_0.publication_id,c1_0.id,c1_0.author_name,c1_0.published_at,c1_0.text from comments c1_0 where c1_0.publication_id=?
+2026-11-30 14:35:26.289 - binding parameter (1:BIGINT) <- [26]
+2026-11-30 14:35:26.289 - insert into comments (author_name,publication_id,published_at,text) values (?,?,?,?)
+2026-11-30 14:35:26.290 - binding parameter (1:VARCHAR) <- [serpspur]
+2026-11-30 14:35:26.290 - binding parameter (2:BIGINT) <- [26]
+2026-11-30 14:35:26.290 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:21:45]
+2026-11-30 14:35:26.290 - binding parameter (4:VARCHAR) <- [Nice informative post]
+2026-11-30 14:35:26.291 - insert into comments (author_name,publication_id,published_at,text) values (?,?,?,?)
+2026-11-30 14:35:26.291 - binding parameter (1:VARCHAR) <- [Void-Cowboy]
+2026-11-30 14:35:26.291 - binding parameter (2:BIGINT) <- [26]
+2026-11-30 14:35:26.291 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:28:01]
+2026-11-30 14:35:26.291 - binding parameter (4:VARCHAR) <- [вы путаете слои
+хочется навести порядок - используйте генератоты
+никогда не доводили до добра попытки лечить архитектурно-продуктовый хаос на низком уровне
+у нас вон под NATS в yml-файлах описаны параметры и прочее про сообшениям и особенностям групировки и тд, эдакий упрощенный OpenAPI для микросервисов без совсем уж упарывания в детали как с gRPC. И на их основе генерируется код (клиента или хоста по выбору) который уже удобно подключается
+в итоге получается что архитектура была и остается на плечах у девопсов, код живет на верхнем уровне и все это безшовно маштабируется и перекомпонуется так как генераторы уже сами пересобирают если нужно распределенность на большее количество серверов 1-ко-многим и тд]
+2026-11-30 14:35:26.292 - update Publication set author_id=?,preview_text=?,published_at=?,reading_time=?,title=?,views_count=? where id=?
+2026-11-30 14:35:26.292 - binding parameter (1:BIGINT) <- [26]
+2026-11-30 14:35:26.292 - binding parameter (2:VARCHAR) <- [Когда микросервисов становится много, вокруг обычного HTTP быстро вырастает зоопарк из discovery, маршрутизации, ретраев и корреляции. Рассказываю, как я собираю на Go лёгкий HTTP/JSON-координатор MeshHub с логической адресацией, Long Polling и честными границами at-most-once – без тяжёлого брокера и лишних иллюзий.]
+2026-11-30 14:35:26.292 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:06:28]
+2026-11-30 14:35:26.292 - binding parameter (4:INTEGER) <- [10]
+2026-11-30 14:35:26.292 - binding parameter (5:VARCHAR) <- [MeshHub: HTTP/JSON-координатор для межсервисной коммуникации]
+2026-11-30 14:35:26.292 - binding parameter (6:INTEGER) <- [839]
+2026-11-30 14:35:26.292 - binding parameter (7:BIGINT) <- [26]
+2026-11-30 14:35:26.294 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:35:26.294 - binding parameter (1:VARCHAR) <- [reddice]
+2026-11-30 14:35:26.295 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.296 - binding parameter (1:VARCHAR) <- [artificial_intelligence]
+2026-11-30 14:35:26.297 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.297 - binding parameter (1:VARCHAR) <- [itcompanies]
+2026-11-30 14:35:26.298 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:35:26.298 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114016/]
+2026-11-30 14:35:26.299 - select c1_0.publication_id,c1_1.id,c1_1.slug,c1_1.title from publication_categories c1_0 join Category c1_1 on c1_1.id=c1_0.category_id where c1_0.publication_id=?
+2026-11-30 14:35:26.299 - binding parameter (1:BIGINT) <- [27]
+2026-11-30 14:35:26.300 - select c1_0.publication_id,c1_0.id,c1_0.author_name,c1_0.published_at,c1_0.text from comments c1_0 where c1_0.publication_id=?
+2026-11-30 14:35:26.300 - binding parameter (1:BIGINT) <- [27]
+2026-11-30 14:35:26.301 - insert into comments (author_name,publication_id,published_at,text) values (?,?,?,?)
+2026-11-30 14:35:26.301 - binding parameter (1:VARCHAR) <- [achekalin]
+2026-11-30 14:35:26.301 - binding parameter (2:BIGINT) <- [27]
+2026-11-30 14:35:26.301 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:09:19]
+2026-11-30 14:35:26.301 - binding parameter (4:VARCHAR) <- [Просчитался, но где?
+Вы извините, мы все ищем акции и лучшие условия, но все такие логины/аккаунты - они сделаны с целью. Целью не вашей, а целью Гугла, и цель эта явно была не раздать ресурсы почти бесплатно, а что-то более интересное - да, интересное гуглу.
+Получается, работа акка целые полгода - это не ваше "заработал", а гугловское "пропустили".
+Те, конечно, обидно, но посмотрите проще - полгода-то вы получили, все равно неплохая экономия!]
+2026-11-30 14:35:26.304 - insert into comments (author_name,publication_id,published_at,text) values (?,?,?,?)
+2026-11-30 14:35:26.305 - binding parameter (1:VARCHAR) <- [disturb]
+2026-11-30 14:35:26.305 - binding parameter (2:BIGINT) <- [27]
+2026-11-30 14:35:26.305 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:31:05]
+2026-11-30 14:35:26.305 - binding parameter (4:VARCHAR) <- [Это еще Рудик из РКН не вступил в игру]
+2026-11-30 14:35:26.306 - update Publication set author_id=?,preview_text=?,published_at=?,reading_time=?,title=?,views_count=? where id=?
+2026-11-30 14:35:26.307 - binding parameter (1:BIGINT) <- [27]
+2026-11-30 14:35:26.307 - binding parameter (2:VARCHAR) <- [Обещанные 18 месяцев за 100 ₽ превратились в 6. На форумах Google появляются сообщения о других отменах, даже от тех, у кого были активны номер и тариф Jio.]
+2026-11-30 14:35:26.307 - binding parameter (3:TIMESTAMP) <- [2026-11-30T13:58:24]
+2026-11-30 14:35:26.307 - binding parameter (4:INTEGER) <- [1]
+2026-11-30 14:35:26.307 - binding parameter (5:VARCHAR) <- [Сначала Anthropic, теперь Google? Получил письмо об отмене подписки AI Pro]
+2026-11-30 14:35:26.307 - binding parameter (6:INTEGER) <- [1351]
+2026-11-30 14:35:26.307 - binding parameter (7:BIGINT) <- [27]
+2026-11-30 14:35:26.308 - delete from comments where id=?
+2026-11-30 14:35:26.308 - binding parameter (1:BIGINT) <- [16]
+2026-11-30 14:35:26.309 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:35:26.310 - binding parameter (1:VARCHAR) <- [GIGAIDECommunity]
+2026-11-30 14:35:26.311 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.311 - binding parameter (1:VARCHAR) <- [txt_ide]
+2026-11-30 14:35:26.312 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.312 - binding parameter (1:VARCHAR) <- [ruby]
+2026-11-30 14:35:26.313 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.313 - binding parameter (1:VARCHAR) <- [ror]
+2026-11-30 14:35:26.314 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.314 - binding parameter (1:VARCHAR) <- [programming]
+2026-11-30 14:35:26.315 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:35:26.315 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/companies/sberbank/articles/1112574/]
+2026-11-30 14:35:26.316 - select c1_0.publication_id,c1_1.id,c1_1.slug,c1_1.title from publication_categories c1_0 join Category c1_1 on c1_1.id=c1_0.category_id where c1_0.publication_id=?
+2026-11-30 14:35:26.316 - binding parameter (1:BIGINT) <- [28]
+2026-11-30 14:35:26.317 - select c1_0.publication_id,c1_0.id,c1_0.author_name,c1_0.published_at,c1_0.text from comments c1_0 where c1_0.publication_id=?
+2026-11-30 14:35:26.317 - binding parameter (1:BIGINT) <- [28]
+2026-11-30 14:35:26.318 - update Publication set author_id=?,preview_text=?,published_at=?,reading_time=?,title=?,views_count=? where id=?
+2026-11-30 14:35:26.318 - binding parameter (1:BIGINT) <- [28]
+2026-11-30 14:35:26.318 - binding parameter (2:VARCHAR) <- [В Ruby многое можно сделать в несколько строк. Но вокруг большого проекта остаются Gemfile, Rake, RSpec, отладчик и управление версиями интерпретатора. Особенно если Ruby — лишь часть мультиязычной системы. Хочется, чтобы при переходе между Ruby-сервисом, Java-бэкендом и интерфейсом на TypeScript менялся файл, а не вся среда разработки. Мы продолжаем развивать GigaIDE как единую среду для разных стеков. После C#, Go, Rust и C/C++ добавили поддержку Ruby. Плагин Ruby объединяет редактор, Bundler, Rake, тесты и отладку в привычных окнах IDE.]
+2026-11-30 14:35:26.318 - binding parameter (3:TIMESTAMP) <- [2026-11-30T13:54:37]
+2026-11-30 14:35:26.318 - binding parameter (4:INTEGER) <- [3]
+2026-11-30 14:35:26.318 - binding parameter (5:VARCHAR) <- [Ruby теперь в GigaIDE: ruby-lsp, отладка и тесты в одном окне]
+2026-11-30 14:35:26.318 - binding parameter (6:INTEGER) <- [1424]
+2026-11-30 14:35:26.319 - binding parameter (7:BIGINT) <- [28]
+2026-11-30 14:35:26.320 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:35:26.320 - binding parameter (1:VARCHAR) <- [nik_gorbunova]
+2026-11-30 14:35:26.321 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.321 - binding parameter (1:VARCHAR) <- [tech_events]
+2026-11-30 14:35:26.322 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:35:26.322 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/companies/ingos_it/articles/1114012/]
+2026-11-30 14:35:26.323 - select c1_0.publication_id,c1_1.id,c1_1.slug,c1_1.title from publication_categories c1_0 join Category c1_1 on c1_1.id=c1_0.category_id where c1_0.publication_id=?
+2026-11-30 14:35:26.324 - binding parameter (1:BIGINT) <- [29]
+2026-11-30 14:35:26.325 - select c1_0.publication_id,c1_0.id,c1_0.author_name,c1_0.published_at,c1_0.text from comments c1_0 where c1_0.publication_id=?
+2026-11-30 14:35:26.325 - binding parameter (1:BIGINT) <- [29]
+2026-11-30 14:35:26.326 - update Publication set author_id=?,preview_text=?,published_at=?,reading_time=?,title=?,views_count=? where id=?
+2026-11-30 14:35:26.326 - binding parameter (1:BIGINT) <- [29]
+2026-11-30 14:35:26.326 - binding parameter (2:VARCHAR) <- [Всем привет! 30 ноября и 1 декабря на крупнейшей IT-конференции Highload++ в кампусе «Сколково» (Московская область, ул. Новая, д. 100) «Ингосстрах» приглашает вас присоединиться к нашим активностям. 30 ноября в 16:15 в зале "Рио-де-Жанейро" Евгений Денисов, лидер центра цифрового развития, проведет мастер-класс «ИИ-агент за 90 минут: от идеи до продакшена». Это деловая игра, где вы в роли команды разработчиков будете решать реальную задачу заказчика. Глубокие знания ML не требуются — важно умение выстраивать процессы. Мы на практике разберем, как использовать ИИ как партнера: для анализа вариантов, поиска ошибок и генерации тестов. Победит не тот, кто быстро собрал прототип, а тот, кто обеспечил надежность и управляемость системы. Важно для участников мастер-класса: возьмите с собой ноутбук с доступом к Wi-Fi. Дополнительное ПО устанавливать не нужно, все материалы предоставим на месте. А на продуктовой аллее представим платформу IMAN — инструмент для создания и промышленной эксплуатации корпоративных AI-агентов. Мы покажем, как сделать работу агента предсказуемой и безопасной: с полной трассировкой, разграничением прав доступа и защитой данных внутри периметра компании. Вы увидите, как агент масштабируется и обновляется без остановки сервисов, работая так же стабильно, как любая критичная система. Приходите знакомиться с IMAN и прокачивать навыки работы с ИИ-агентами!]
+2026-11-30 14:35:26.326 - binding parameter (3:TIMESTAMP) <- [2026-11-30T13:47:28]
+2026-11-30 14:35:26.326 - binding parameter (4:INTEGER) <- [1]
+2026-11-30 14:35:26.326 - binding parameter (5:VARCHAR) <- [«Ингосстрах» на Highload++]
+2026-11-30 14:35:26.326 - binding parameter (6:INTEGER) <- [1841]
+2026-11-30 14:35:26.326 - binding parameter (7:BIGINT) <- [29]
+2026-11-30 14:35:26.328 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:35:26.328 - binding parameter (1:VARCHAR) <- [denis-19]
+2026-11-30 14:35:26.329 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.330 - binding parameter (1:VARCHAR) <- [instant_messaging]
+2026-11-30 14:35:26.331 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.331 - binding parameter (1:VARCHAR) <- [transport]
+2026-11-30 14:35:26.332 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.332 - binding parameter (1:VARCHAR) <- [cloud_services]
+2026-11-30 14:35:26.333 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.333 - binding parameter (1:VARCHAR) <- [urban]
+2026-11-30 14:35:26.334 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.334 - binding parameter (1:VARCHAR) <- [infosecurity]
+2026-11-30 14:35:26.335 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:35:26.335 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114008/]
+2026-11-30 14:35:26.336 - select c1_0.publication_id,c1_1.id,c1_1.slug,c1_1.title from publication_categories c1_0 join Category c1_1 on c1_1.id=c1_0.category_id where c1_0.publication_id=?
+2026-11-30 14:35:26.336 - binding parameter (1:BIGINT) <- [30]
+2026-11-30 14:35:26.337 - select c1_0.publication_id,c1_0.id,c1_0.author_name,c1_0.published_at,c1_0.text from comments c1_0 where c1_0.publication_id=?
+2026-11-30 14:35:26.337 - binding parameter (1:BIGINT) <- [30]
+2026-11-30 14:35:26.339 - insert into comments (author_name,publication_id,published_at,text) values (?,?,?,?)
+2026-11-30 14:35:26.339 - binding parameter (1:VARCHAR) <- [KbRadar]
+2026-11-30 14:35:26.339 - binding parameter (2:BIGINT) <- [30]
+2026-11-30 14:35:26.339 - binding parameter (3:TIMESTAMP) <- [2026-11-30T13:59:14]
+2026-11-30 14:35:26.339 - binding parameter (4:VARCHAR) <- [Такси станет дороже, время подачи увеличится.]
+2026-11-30 14:35:26.340 - insert into comments (author_name,publication_id,published_at,text) values (?,?,?,?)
+2026-11-30 14:35:26.340 - binding parameter (1:VARCHAR) <- [JBFW]
+2026-11-30 14:35:26.340 - binding parameter (2:BIGINT) <- [30]
+2026-11-30 14:35:26.340 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:04:17]
+2026-11-30 14:35:26.340 - binding parameter (4:VARCHAR) <- [Ответ на известную фразу "Вам шашечки, или ехать?" становится теперь далеко не однозначным...]
+2026-11-30 14:35:26.341 - insert into comments (author_name,publication_id,published_at,text) values (?,?,?,?)
+2026-11-30 14:35:26.341 - binding parameter (1:VARCHAR) <- [zgwerby]
+2026-11-30 14:35:26.341 - binding parameter (2:BIGINT) <- [30]
+2026-11-30 14:35:26.341 - binding parameter (3:TIMESTAMP) <- [2026-11-30T14:29:27]
+2026-11-30 14:35:26.341 - binding parameter (4:VARCHAR) <- [- Слюшай, вай, йа не такси, я просто позволил арендовать ему на польчаса место у себя в машине посидеть. А что я еду? А что, нельзя ехать, что ли?]
+2026-11-30 14:35:26.342 - update Author set followers_count=?,name=?,nickname=?,rating=? where id=?
+2026-11-30 14:35:26.342 - binding parameter (1:INTEGER) <- [1861]
+2026-11-30 14:35:26.342 - binding parameter (2:VARCHAR) <- [Денис]
+2026-11-30 14:35:26.342 - binding parameter (3:VARCHAR) <- [denis-19]
+2026-11-30 14:35:26.343 - binding parameter (4:NUMERIC) <- [1360.90]
+2026-11-30 14:35:26.343 - binding parameter (5:BIGINT) <- [19]
+2026-11-30 14:35:26.343 - update Publication set author_id=?,preview_text=?,published_at=?,reading_time=?,title=?,views_count=? where id=?
+2026-11-30 14:35:26.343 - binding parameter (1:BIGINT) <- [19]
+2026-11-30 14:35:26.343 - binding parameter (2:VARCHAR) <- [Минтранс РФ и Ситуационно‑информационный центр Минтранса РФ запустили в мессенджере «Макс» чат‑бот «Такси РФ» (taxilegal_bot). Сервис позволяет быстро проверить лицензию такси по государственному номеру автомобиля во время поездки.]
+2026-11-30 14:35:26.343 - binding parameter (3:TIMESTAMP) <- [2026-11-30T13:47:10]
+2026-11-30 14:35:26.344 - binding parameter (4:INTEGER) <- [1]
+2026-11-30 14:35:26.344 - binding parameter (5:VARCHAR) <- [Минтранс выпустил чат‑бота «Такси РФ» для проверки легальности такси]
+2026-11-30 14:35:26.344 - binding parameter (6:INTEGER) <- [1815]
+2026-11-30 14:35:26.344 - binding parameter (7:BIGINT) <- [30]
+2026-11-30 14:35:26.344 - delete from comments where id=?
+2026-11-30 14:35:26.344 - binding parameter (1:BIGINT) <- [17]
+2026-11-30 14:35:26.345 - delete from comments where id=?
+2026-11-30 14:35:26.345 - binding parameter (1:BIGINT) <- [18]
+2026-11-30 14:35:26.346 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:35:26.346 - binding parameter (1:VARCHAR) <- [academicmaslow]
+2026-11-30 14:35:26.347 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.348 - binding parameter (1:VARCHAR) <- [design]
+2026-11-30 14:35:26.348 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.349 - binding parameter (1:VARCHAR) <- [graph_design]
+2026-11-30 14:35:26.349 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.349 - binding parameter (1:VARCHAR) <- [DIY]
+2026-11-30 14:35:26.351 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.351 - binding parameter (1:VARCHAR) <- [logic_games]
+2026-11-30 14:35:26.352 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.352 - binding parameter (1:VARCHAR) <- [zadachki]
+2026-11-30 14:35:26.353 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:35:26.353 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114006/]
+2026-11-30 14:35:26.354 - select c1_0.publication_id,c1_1.id,c1_1.slug,c1_1.title from publication_categories c1_0 join Category c1_1 on c1_1.id=c1_0.category_id where c1_0.publication_id=?
+2026-11-30 14:35:26.354 - binding parameter (1:BIGINT) <- [31]
+2026-11-30 14:35:26.355 - select c1_0.publication_id,c1_0.id,c1_0.author_name,c1_0.published_at,c1_0.text from comments c1_0 where c1_0.publication_id=?
+2026-11-30 14:35:26.355 - binding parameter (1:BIGINT) <- [31]
+2026-11-30 14:35:26.356 - update Publication set author_id=?,preview_text=?,published_at=?,reading_time=?,title=?,views_count=? where id=?
+2026-11-30 14:35:26.356 - binding parameter (1:BIGINT) <- [30]
+2026-11-30 14:35:26.356 - binding parameter (2:VARCHAR) <- [Необычное визуальное восприятие картин из кубиков Рубика обуславливается законами оптики. Поэтому даже простые односторонние мозаики выглядят эффектно, особенно, когда смотришь на них через экран телефона. А если проектировать кубическую мозаику объемной, например, зеркальной двусторонней или изоморфной угловой, то в процесс ее создания придется добавить изрядную порцию математики. В начале года я писал про 3D-мозаики и скульптуры из кубиков Рубика, где показывал примеры трехмерных мозаик с изображениями на трех плоскостях, сливающимися в одно. Сам я раньше не пробовал создавать такие мозаики. И вот, наконец, решил разобраться, как это работает.]
+2026-11-30 14:35:26.356 - binding parameter (3:TIMESTAMP) <- [2026-11-30T13:45:39]
+2026-11-30 14:35:26.357 - binding parameter (4:INTEGER) <- [2]
+2026-11-30 14:35:26.357 - binding parameter (5:VARCHAR) <- [Оптические иллюзии на мозаиках из кубиков Рубика: как я собирал трехгранную 3D-мозаику]
+2026-11-30 14:35:26.357 - binding parameter (6:INTEGER) <- [1791]
+2026-11-30 14:35:26.357 - binding parameter (7:BIGINT) <- [31]
+2026-11-30 14:35:26.358 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:35:26.358 - binding parameter (1:VARCHAR) <- [Travis_Macrif]
+2026-11-30 14:35:26.360 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.360 - binding parameter (1:VARCHAR) <- [artificial_intelligence]
+2026-11-30 14:35:26.361 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.361 - binding parameter (1:VARCHAR) <- [social_networks]
+2026-11-30 14:35:26.362 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.362 - binding parameter (1:VARCHAR) <- [copyright]
+2026-11-30 14:35:26.363 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.363 - binding parameter (1:VARCHAR) <- [image_processing]
+2026-11-30 14:35:26.364 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:35:26.364 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114004/]
+2026-11-30 14:35:26.365 - select c1_0.publication_id,c1_1.id,c1_1.slug,c1_1.title from publication_categories c1_0 join Category c1_1 on c1_1.id=c1_0.category_id where c1_0.publication_id=?
+2026-11-30 14:35:26.365 - binding parameter (1:BIGINT) <- [32]
+2026-11-30 14:35:26.366 - select c1_0.publication_id,c1_0.id,c1_0.author_name,c1_0.published_at,c1_0.text from comments c1_0 where c1_0.publication_id=?
+2026-11-30 14:35:26.366 - binding parameter (1:BIGINT) <- [32]
+2026-11-30 14:35:26.367 - update Publication set author_id=?,preview_text=?,published_at=?,reading_time=?,title=?,views_count=? where id=?
+2026-11-30 14:35:26.367 - binding parameter (1:BIGINT) <- [31]
+2026-11-30 14:35:26.367 - binding parameter (2:VARCHAR) <- [Независимые художники и иллюстраторы покидают социальные сети Facebook** и Instagram** из‑за распространения сгенерированного искусственным интеллектом контента и политики Meta* в отношении нейросетей. Об этом пишет телекомпания CNN, которая поговорила более чем с 10 художниками.]
+2026-11-30 14:35:26.367 - binding parameter (3:TIMESTAMP) <- [2026-11-30T13:41:26]
+2026-11-30 14:35:26.368 - binding parameter (4:INTEGER) <- [2]
+2026-11-30 14:35:26.368 - binding parameter (5:VARCHAR) <- [Художники покидают Facebook** и Instagram** из‑за опасений, что ИИ украдёт их работы]
+2026-11-30 14:35:26.368 - binding parameter (6:INTEGER) <- [1872]
+2026-11-30 14:35:26.368 - binding parameter (7:BIGINT) <- [32]
+2026-11-30 14:35:26.370 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:35:26.370 - binding parameter (1:VARCHAR) <- [maybe_elf]
+2026-11-30 14:35:26.372 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.372 - binding parameter (1:VARCHAR) <- [gadgets]
+2026-11-30 14:35:26.373 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.373 - binding parameter (1:VARCHAR) <- [sound]
+2026-11-30 14:35:26.374 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.374 - binding parameter (1:VARCHAR) <- [artificial_intelligence]
+2026-11-30 14:35:26.375 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.375 - binding parameter (1:VARCHAR) <- [wearable_electronics]
+2026-11-30 14:35:26.376 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.376 - binding parameter (1:VARCHAR) <- [popular_science]
+2026-11-30 14:35:26.377 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:35:26.377 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1114000/]
+2026-11-30 14:35:26.378 - select c1_0.publication_id,c1_1.id,c1_1.slug,c1_1.title from publication_categories c1_0 join Category c1_1 on c1_1.id=c1_0.category_id where c1_0.publication_id=?
+2026-11-30 14:35:26.378 - binding parameter (1:BIGINT) <- [33]
+2026-11-30 14:35:26.379 - select c1_0.publication_id,c1_0.id,c1_0.author_name,c1_0.published_at,c1_0.text from comments c1_0 where c1_0.publication_id=?
+2026-11-30 14:35:26.379 - binding parameter (1:BIGINT) <- [33]
+2026-11-30 14:35:26.380 - update Publication set author_id=?,preview_text=?,published_at=?,reading_time=?,title=?,views_count=? where id=?
+2026-11-30 14:35:26.380 - binding parameter (1:BIGINT) <- [25]
+2026-11-30 14:35:26.380 - binding parameter (2:VARCHAR) <- [Исследователи из лаборатории Sensing, Interaction & Perception Lab (SIPLAB) разработали устройство InvisiSpeech, распознающее слова, которые человек произносит «про себя» — беззвучно, но с естественной артикуляцией. Оно крепится подобно небольшой стоматологической брекет‑системе между коренным зубом и щекой.]
+2026-11-30 14:35:26.380 - binding parameter (3:TIMESTAMP) <- [2026-11-30T13:37:16]
+2026-11-30 14:35:26.380 - binding parameter (4:INTEGER) <- [4]
+2026-11-30 14:35:26.380 - binding parameter (5:VARCHAR) <- [Исследователи разработали зубной датчик для распознавания беззвучной речи]
+2026-11-30 14:35:26.380 - binding parameter (6:INTEGER) <- [2221]
+2026-11-30 14:35:26.380 - binding parameter (7:BIGINT) <- [33]
+2026-11-30 14:35:26.382 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:35:26.382 - binding parameter (1:VARCHAR) <- [arzikulov]
+2026-11-30 14:35:26.383 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.383 - binding parameter (1:VARCHAR) <- [open_source]
+2026-11-30 14:35:26.384 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.384 - binding parameter (1:VARCHAR) <- [artificial_intelligence]
+2026-11-30 14:35:26.385 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:35:26.386 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/companies/bothub/articles/1112778/]
+2026-11-30 14:35:26.387 - select c1_0.publication_id,c1_1.id,c1_1.slug,c1_1.title from publication_categories c1_0 join Category c1_1 on c1_1.id=c1_0.category_id where c1_0.publication_id=?
+2026-11-30 14:35:26.387 - binding parameter (1:BIGINT) <- [34]
+2026-11-30 14:35:26.387 - select c1_0.publication_id,c1_0.id,c1_0.author_name,c1_0.published_at,c1_0.text from comments c1_0 where c1_0.publication_id=?
+2026-11-30 14:35:26.387 - binding parameter (1:BIGINT) <- [34]
+2026-11-30 14:35:26.388 - update Publication set author_id=?,preview_text=?,published_at=?,reading_time=?,title=?,views_count=? where id=?
+2026-11-30 14:35:26.389 - binding parameter (1:BIGINT) <- [32]
+2026-11-30 14:35:26.389 - binding parameter (2:VARCHAR) <- [В ноябре n8n Labs представила новый продукт — персонального ИИ-агента Nod. В документации к приложению указано, что Nod может взаимодействовать с платформой n8n (что такое n8n и как с ним работать). Именно эта функция меня заинтересовала. Установил приложение на Windows 11 и протестировал на нескольких задачах: оплата сервера и создание воркфлоу на n8n. Первая часть статьи посвящена краткому обзору приложения, во второй части представлен тест на задачах, в том числе задача в связке с n8n.]
+2026-11-30 14:35:26.389 - binding parameter (3:TIMESTAMP) <- [2026-11-30T13:25:57]
+2026-11-30 14:35:26.389 - binding parameter (4:INTEGER) <- [13]
+2026-11-30 14:35:26.389 - binding parameter (5:VARCHAR) <- [Я не программист, но собрал воркфлоу с ИИ-узлом на n8n за час. Тестирую ИИ-агента Nod]
+2026-11-30 14:35:26.389 - binding parameter (6:INTEGER) <- [2902]
+2026-11-30 14:35:26.389 - binding parameter (7:BIGINT) <- [34]
+2026-11-30 14:35:26.391 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:35:26.391 - binding parameter (1:VARCHAR) <- [Stepik]
+2026-11-30 14:35:26.393 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.393 - binding parameter (1:VARCHAR) <- [branding]
+2026-11-30 14:35:26.394 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.394 - binding parameter (1:VARCHAR) <- [sound]
+2026-11-30 14:35:26.395 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.395 - binding parameter (1:VARCHAR) <- [conversion]
+2026-11-30 14:35:26.396 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.396 - binding parameter (1:VARCHAR) <- [media_management]
+2026-11-30 14:35:26.397 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:35:26.397 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1113990/]
+2026-11-30 14:35:26.398 - select c1_0.publication_id,c1_1.id,c1_1.slug,c1_1.title from publication_categories c1_0 join Category c1_1 on c1_1.id=c1_0.category_id where c1_0.publication_id=?
+2026-11-30 14:35:26.398 - binding parameter (1:BIGINT) <- [35]
+2026-11-30 14:35:26.399 - select c1_0.publication_id,c1_0.id,c1_0.author_name,c1_0.published_at,c1_0.text from comments c1_0 where c1_0.publication_id=?
+2026-11-30 14:35:26.399 - binding parameter (1:BIGINT) <- [35]
+2026-11-30 14:35:26.400 - update Publication set author_id=?,preview_text=?,published_at=?,reading_time=?,title=?,views_count=? where id=?
+2026-11-30 14:35:26.400 - binding parameter (1:BIGINT) <- [33]
+2026-11-30 14:35:26.400 - binding parameter (2:VARCHAR) <- [Для бизнеса важен бренд, это мы все знаем. Сейчас бренд - это визуальный стиль, фирменная палитра, типографика, композиция, набор визуальных элементов, особо удачливые резервируют за собой цвета. Все мы знаем желтый, зеленый, красный банк. А про музыку и звук забывают. Сейчас выбор музыки - это либо личные предпочтения владельца, максимум лично отобранный управляющим плейлист, а сотрудники все равно периодически переключают треки по собственному вкусу. При этом музыка важная часть бренда и среды, в которой клиент взаимодействует, такая же важная, как интерьер, освещение или визуальное оформление. В этой статье я разберу, как спроектировать звучание бизнеса так же системно, как его визуальную идентичность, опираясь на исследования.]
+2026-11-30 14:35:26.400 - binding parameter (3:TIMESTAMP) <- [2026-11-30T13:20:14]
+2026-11-30 14:35:26.400 - binding parameter (4:INTEGER) <- [8]
+2026-11-30 14:35:26.400 - binding parameter (5:VARCHAR) <- [От фоновой музыки к аудиобренду: как спроектировать звучание бизнеса]
+2026-11-30 14:35:26.400 - binding parameter (6:INTEGER) <- [2880]
+2026-11-30 14:35:26.400 - binding parameter (7:BIGINT) <- [35]
+2026-11-30 14:35:26.401 - select a1_0.id,a1_0.followers_count,a1_0.name,a1_0.nickname,a1_0.rating from Author a1_0 where a1_0.nickname=?
+2026-11-30 14:35:26.401 - binding parameter (1:VARCHAR) <- [boldyrev_igor]
+2026-11-30 14:35:26.402 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.402 - binding parameter (1:VARCHAR) <- [matlab]
+2026-11-30 14:35:26.403 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.403 - binding parameter (1:VARCHAR) <- [algorithms]
+2026-11-30 14:35:26.404 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.404 - binding parameter (1:VARCHAR) <- [engineering_systems]
+2026-11-30 14:35:26.405 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.405 - binding parameter (1:VARCHAR) <- [maths]
+2026-11-30 14:35:26.406 - select c1_0.id,c1_0.slug,c1_0.title from Category c1_0 where c1_0.slug=?
+2026-11-30 14:35:26.406 - binding parameter (1:VARCHAR) <- [controllers]
+2026-11-30 14:35:26.407 - select p1_0.id,p1_0.author_id,i1_0.id,i1_0.full_text_url,i1_0.image_url,i1_0.publication_id,p1_0.preview_text,p1_0.published_at,p1_0.reading_time,p1_0.title,p1_0.views_count from Publication p1_0 join Info i1_0 on p1_0.id=i1_0.publication_id where i1_0.full_text_url=?
+2026-11-30 14:35:26.407 - binding parameter (1:VARCHAR) <- [https://habr.com/ru/articles/1113984/]
+2026-11-30 14:35:26.408 - select c1_0.publication_id,c1_1.id,c1_1.slug,c1_1.title from publication_categories c1_0 join Category c1_1 on c1_1.id=c1_0.category_id where c1_0.publication_id=?
+2026-11-30 14:35:26.409 - binding parameter (1:BIGINT) <- [36]
+2026-11-30 14:35:26.409 - select c1_0.publication_id,c1_0.id,c1_0.author_name,c1_0.published_at,c1_0.text from comments c1_0 where c1_0.publication_id=?
+2026-11-30 14:35:26.409 - binding parameter (1:BIGINT) <- [36]
+2026-11-30 14:35:26.410 - update Publication set author_id=?,preview_text=?,published_at=?,reading_time=?,title=?,views_count=? where id=?
+2026-11-30 14:35:26.411 - binding parameter (1:BIGINT) <- [34]
+2026-11-30 14:35:26.411 - binding parameter (2:VARCHAR) <- [Бездатчиковое векторное управление весьма актуально, так как позволяет уменьшить сложность, габарит и повысить отказоустойчивость электропривода, построенного на платформе СДПМ. На данный момент для разработки подобных систем используются наблюдатели с обратной связью, работающей в скользящем (релейном) режиме, что обеспечивает необходимый уровень робастной устойчивости наблюдателя, но не позволяет добиться достаточной точности наблюдения вследствие релейного характера обратной связи наблюдателя. В предлагаемой публикации рассмотрен синтез бездатчикового векторного управления СДПМ, обозначены трудности данного подхода и возможное направление решение задачи синтеза бездатчикового управления СДПМ на основе классического нелинейного наблюдателя Луенбергера]
+2026-11-30 14:35:26.411 - binding parameter (3:TIMESTAMP) <- [2026-11-30T13:13:07]
+2026-11-30 14:35:26.411 - binding parameter (4:INTEGER) <- [1]
+2026-11-30 14:35:26.411 - binding parameter (5:VARCHAR) <- [Синтез бездатчикового векторного управления СДПМ на основе нелинейного наблюдателя Луенбергера в SimInTech]
+2026-11-30 14:35:26.411 - binding parameter (6:INTEGER) <- [3103]
+2026-11-30 14:35:26.411 - binding parameter (7:BIGINT) <- [36]
